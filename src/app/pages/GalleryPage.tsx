@@ -360,7 +360,7 @@ export default function GalleryPage() {
       {/* Cinematic Projects Hero Banner */}
       <section 
         ref={heroRef}
-        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 mb-12 relative overflow-hidden"
+        className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 mb-6 relative overflow-hidden"
       >
         <div 
           className="relative w-full h-[420px] md:h-[500px] lg:h-[550px] rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#0E0E0E] flex flex-col items-center justify-center text-center px-6"
@@ -591,7 +591,7 @@ export default function GalleryPage() {
       )}
 
       {/* Masonry Columns Layout */}
-      <section className="max-w-[1600px] mx-auto pt-[120px] pb-[80px] px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="max-w-[1600px] mx-auto pt-8 pb-[80px] px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           animate={{ opacity: isGridTransitioning ? 0 : 1 }}
           transition={{ duration: 0.25 }}

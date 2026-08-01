@@ -48,7 +48,7 @@ export const Navbar: React.FC = () => {
     { label: "Gallery", path: "/gallery", hasDropdown: true },
     { label: "Products", path: "/products" },
     { label: "Services", path: "/#services", hash: "services" },
-    { label: "About", path: "/#about", hash: "about" },
+    { label: "About", path: "/#showrooms", hash: "showrooms" },
     { label: "Contact", path: "/#contact", hash: "contact" },
     { label: "Admin", path: "/admin" },
   ];
