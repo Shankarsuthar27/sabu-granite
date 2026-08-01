@@ -10,6 +10,7 @@ export interface CategoryItem {
 }
 
 // Custom line-art gold icons tailored for luxury tiles, marble, granite & sanitaryware
+
 const FloorTilesIcon = () => (
   <img src="hh.jpeg" alt="Floor Tiles" className="w-full h-full object-cover" />
 );
