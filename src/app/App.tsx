@@ -15,6 +15,9 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminPage } from './pages/AdminPage';
 import { BookingBoxPage } from './pages/BookingBoxPage';
+import ParallaxScrollFeatureDemoPage from './pages/ParallaxScrollFeatureDemoPage';
+import GalleryPage from './pages/GalleryPage';
+
 
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -26,7 +29,7 @@ export default function App() {
         <ScrollToTop />
         <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#222222] dark:text-[#E5E5E7] font-sans-luxury flex flex-col justify-between selection:bg-[#C8A96A]/30 selection:text-[#C8A96A]">
           <Navbar />
-          <main className="flex-grow pt-20">
+          <main className="flex-grow">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/products" element={<ProductsPage />} />
@@ -39,6 +42,8 @@ export default function App() {
               <Route path="/admin" element={<AdminPage />} />
               <Route path="/journal" element={<HomePage />} />
               <Route path="/booking-box" element={<BookingBoxPage />} />
+              <Route path="/parallax-scroll-feature" element={<ParallaxScrollFeatureDemoPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
             </Routes>
           </main>
           <Footer />

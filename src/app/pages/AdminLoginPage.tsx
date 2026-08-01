@@ -303,13 +303,17 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#C8A96A] to-[#a07840] mx-auto flex items-center justify-center shadow-2xl mb-4"
+            className="w-32 h-16 rounded-2xl bg-white border border-[#C8A96A]/30 mx-auto flex items-center justify-center shadow-2xl mb-4 overflow-hidden"
           >
-            <ShieldCheck className="w-10 h-10 text-white" />
+            <img
+              src="/logo.png"
+              alt="Sabu Granite Logo"
+              className="w-full h-auto object-cover"
+            />
           </motion.div>
           <h1 className="text-3xl font-bold text-white tracking-tight">Admin Portal</h1>
           <p className="text-[#C8A96A]/80 text-sm mt-1 font-medium tracking-wider uppercase">
-            Ashapura Tiles & Granite
+            Sabu Granite
           </p>
         </div>
 

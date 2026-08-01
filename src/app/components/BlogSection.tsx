@@ -32,14 +32,14 @@ export const BlogSection: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
               onClick={() => setActiveArticle(article)}
-              className="group rounded-3xl overflow-hidden bg-gray-50 dark:bg-[#131316] border border-gray-200 dark:border-gray-800 hover:border-[#C8A96A]/60 transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
+              className="group rounded-3xl overflow-hidden bg-gray-50 dark:bg-[#131316] border border-gray-200 dark:border-gray-800 hover:border-[#C8A96A] hover:shadow-[0_20px_50px_rgba(200,169,106,0.15)] transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
             >
               {/* Image Banner */}
               <div className="relative h-96 w-full overflow-hidden bg-black">
                 <img
                   src={article.image}
                   alt={article.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C8A96A] text-black font-bold text-[10px] uppercase tracking-wider">
                   {article.category}

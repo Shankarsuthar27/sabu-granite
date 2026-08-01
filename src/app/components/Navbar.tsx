@@ -1,54 +1,100 @@
+
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { useStone } from '../context/StoneContext';
 import { STONE_CATEGORIES } from '../data/stoneData';
 import {
-  Search,
-  Package,
-  Sun,
-  Moon,
   Menu,
   X,
+  Search,
+  User,
+  Heart,
+  Home as HomeIcon,
+  Grid2X2,
+  Briefcase,
+  Users,
+  Mail,
   ChevronDown,
+  Sun,
+  Moon,
+  Package,
   ShieldCheck,
-  ArrowUpRight
+  ArrowUpRight,
+  Sparkles,
+  Layers
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { useNavigate, useLocation } from 'react-router';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export const Navbar: React.FC = () => {
   const {
     darkMode,
     toggleDarkMode,
     sampleCart,
-    setIsSampleDrawerOpen,
     setIsSearchOpen,
     setIsConsultationModalOpen
   } = useStone();
 
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Primary navigation links for center navbar
+  const navLinks = [
+    { label: "Home", path: "/" },
+    { label: "Collections", path: "/products", hasMegaMenu: true },
+    { label: "Gallery", path: "/gallery", hasDropdown: true },
+    { label: "Products", path: "/products" },
+    { label: "Services", path: "/#services", hash: "services" },
+    { label: "About", path: "/#about", hash: "about" },
+    { label: "Contact", path: "/#contact", hash: "contact" },
+  ];
+
+  // Mobile menu items
+  const mobileMenuItems = [
+    { label: "Home", icon: <HomeIcon className="w-4 h-4 text-[#C8A96A]" />, path: "/" },
+    {
+      label: "Collections",
+      icon: <Grid2X2 className="w-4 h-4 text-[#C8A96A]" />,
+      path: "/products",
+      submenu: [
+        { label: "All Products", path: "/products" },
+        { label: "Red Granite", path: "/products?category=Red+granite" },
+        { label: "Wall Tiles", path: "/products?category=Wall+Tiles" },
+        { label: "Granite Slabs", path: "/products?category=Granite" },
+        { label: "Marble Slabs", path: "/products?category=Marble" },
+      ],
+    },
+    {
+      label: "Stone Gallery",
+      icon: <Briefcase className="w-4 h-4 text-[#C8A96A]" />,
+      path: "/gallery",
+      submenu: [
+        { label: "All Gallery Slabs", path: "/gallery" },
+        { label: "Mines & Mining", path: "/gallery?category=Mines" },
+        { label: "Factory Operations", path: "/gallery?category=Factory" },
+        { label: "Machines & Saws", path: "/gallery?category=Machines" },
+        { label: "Finished Projects", path: "/gallery?category=Projects" },
+      ],
+    },
+    { label: "Services", icon: <Users className="w-4 h-4 text-[#C8A96A]" />, path: "/#services", hash: "services" },
+    { label: "Contact Us", icon: <Mail className="w-4 h-4 text-[#C8A96A]" />, path: "/#contact", hash: "contact" },
+  ];
+
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (label: string) => {
+    setExpandedItems((prev) => ({ ...prev, [label]: !prev[label] }));
+  };
 
   const handleNavClick = (path: string, hash?: string) => {
-    setIsMobileMenuOpen(false);
-    setIsMegaMenuOpen(false);
+    setIsOpen(false);
+    setActiveDropdown(null);
     if (hash) {
-      if (location.pathname !== path) {
-        navigate(path);
+      if (location.pathname !== '/') {
+        navigate('/');
         setTimeout(() => {
           const el = document.getElementById(hash);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -62,234 +108,283 @@ export const Navbar: React.FC = () => {
     }
   };
 
-  const isActive = (path: string) => location.pathname === path;
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
-      {/* Clean & Minimal Fixed Header */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/95 dark:bg-[#0D0D0F]/95 backdrop-blur-md border-b border-gray-200 dark:border-white/10 py-3.5 shadow-none'
-            : 'bg-transparent py-5 text-white'
+      {/* ── Compact White Floating Glass Navbar (Max width 1400px, 52-58px Height) ── */}
+      <motion.header
+        initial={{ y: -30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 w-[92%] max-w-[1400px] ${
+          scrolled ? "mt-2" : "mt-3.5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo */}
+        <nav
+          className={`
+            w-full flex items-center justify-between select-none rounded-full transition-all duration-300
+            ${scrolled
+              ? "h-[50px] px-5 sm:px-6 bg-white/95 dark:bg-[#121215]/95 backdrop-blur-lg border border-gray-200/90 dark:border-white/10 shadow-md"
+              : "h-[58px] px-5 sm:px-7 bg-white/90 dark:bg-[#141418]/90 backdrop-blur-md border border-gray-200/80 dark:border-white/10 shadow-[0_6px_25px_rgba(0,0,0,0.06)] hover:border-gray-300"
+            }
+          `}
+        >
+          {/* ── LEFT SECTION: Logo & Brand Name ────────────────────── */}
           <div
             onClick={() => handleNavClick('/')}
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-2.5 cursor-pointer group shrink-0"
           >
-            <img
-              src="/Gemini_Generated_Image_jv5q70jv5q70jv5q.png"
-              alt="Ashapura Tiles & Granite Logo"
-              className="w-10 h-10 object-cover bg-white rounded-lg border border-[#C8A96A]/30 transition-transform duration-300 group-hover:scale-105"
-            />
+            <div className="relative w-10 h-7 overflow-hidden bg-white rounded-full border border-[#C8A96A]/50 transition-transform duration-300 group-hover:scale-105 flex items-center justify-center shadow-sm">
+              <img
+                src="/new logo.png"
+                alt="Sabu Granite Logo"
+                className="w-full h-auto object-cover p-0.5"
+              />
+            </div>
             <div className="flex flex-col">
-              <span className="font-cinzel text-lg font-bold tracking-wider text-gray-900 dark:text-white group-hover:text-[#C8A96A] transition-colors leading-none">
-                Ashapura
+              <span className="font-cinzel text-xs sm:text-sm font-bold tracking-wider text-gray-900 dark:text-white group-hover:text-[#C8A96A] transition-colors leading-none">
+                SABU GRANITE
               </span>
-              <span className="text-[9px] uppercase tracking-[0.2em] text-[#C8A96A] font-medium mt-1">
-                Tiles & Granite
+              <span className="text-[7.5px] uppercase tracking-[0.2em] text-[#C8A96A] font-bold mt-0.5 font-sans">
+                Sabu Granite Industries
               </span>
             </div>
           </div>
 
-          {/* Desktop Clean Navigation */}
-          <nav className="hidden lg:flex items-center space-x-7 text-xs font-semibold uppercase tracking-widest font-sans-luxury text-gray-700 dark:text-gray-300">
-            <button
-              onClick={() => handleNavClick('/')}
-              className={`hover:text-[#C8A96A] transition-colors ${
-                isActive('/') ? 'text-[#C8A96A] font-bold' : ''
-              }`}
-            >
-              Home
-            </button>
+          {/* ── CENTER SECTION: Clean Compact Nav Items ── */}
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
+            {navLinks.map((link) => {
+              const isActive = link.hash ? false : location.pathname === link.path;
+              const isDropdownOpen = activeDropdown === link.label;
 
-            {/* Dropdown for Collections */}
-            <div
-              className="relative group py-2"
-              onMouseEnter={() => setIsMegaMenuOpen(true)}
-              onMouseLeave={() => setIsMegaMenuOpen(false)}
-            >
-              <button
-                onClick={() => handleNavClick('/products')}
-                className={`flex items-center gap-1 hover:text-[#C8A96A] transition-colors ${
-                  isActive('/products') || location.pathname.startsWith('/category')
-                    ? 'text-[#C8A96A] font-bold'
-                    : ''
-                }`}
-              >
-                <span>Collections</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#C8A96A] group-hover:rotate-180 transition-transform duration-300" />
-              </button>
-
-              {/* Minimal Collections Dropdown */}
-              <AnimatePresence>
-                {isMegaMenuOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 8 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute top-full -left-4 w-64 bg-white dark:bg-[#141417] border border-gray-200 dark:border-white/10 rounded-xl p-3 text-gray-900 dark:text-gray-100 space-y-1"
+              if (link.label === "Collections") {
+                return (
+                  <div
+                    key={link.label}
+                    className="relative py-1"
+                    onMouseEnter={() => setActiveDropdown("Collections")}
+                    onMouseLeave={() => setActiveDropdown(null)}
                   >
-                    <div className="px-3 py-1.5 text-[10px] uppercase tracking-widest text-[#C8A96A] font-bold border-b border-gray-100 dark:border-white/5 mb-1">
-                      Categories
-                    </div>
+                    <button
+                      onClick={() => handleNavClick('/products')}
+                      className={`flex items-center gap-1 text-[11px] tracking-[0.12em] uppercase font-sans-luxury font-semibold transition-all duration-200 relative group ${
+                        location.pathname.startsWith('/products') ? "text-[#C8A96A]" : "text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white"
+                      }`}
+                    >
+                      <span>Collections</span>
+                      <ChevronDown className="w-3 h-3 text-[#C8A96A] group-hover:rotate-180 transition-transform duration-200" />
+                      <span className={`absolute -bottom-1 left-0 h-[1.5px] bg-[#C8A96A] transition-all duration-200 ${location.pathname.startsWith('/products') ? "w-full" : "w-0 group-hover:w-full"}`} />
+                    </button>
 
-                    {STONE_CATEGORIES.map(cat => (
-                      <div
-                        key={cat.id}
-                        onClick={() => handleNavClick(`/category/${cat.id}`)}
-                        className="px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-[#1E1E24] cursor-pointer transition-colors flex items-center justify-between text-xs font-medium"
-                      >
-                        <span>{cat.name}</span>
-                        <ArrowUpRight className="w-3 h-3 text-gray-400 opacity-60" />
-                      </div>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                    <AnimatePresence>
+                      {isDropdownOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full -left-6 w-56 bg-white dark:bg-[#16161a] border border-gray-200 dark:border-white/10 rounded-xl p-2.5 text-gray-900 dark:text-white space-y-1 z-50 shadow-xl backdrop-blur-xl"
+                        >
+                          <div className="px-2.5 py-1 text-[9px] uppercase tracking-widest text-[#C8A96A] font-bold border-b border-gray-100 dark:border-white/5 mb-1">
+                            Stone Categories
+                          </div>
+                          {STONE_CATEGORIES.map((cat) => (
+                            <div
+                              key={cat.id}
+                              onClick={() => handleNavClick(`/products?category=${encodeURIComponent(cat.name)}`)}
+                              className="px-2.5 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-all flex items-center justify-between text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-[#C8A96A]"
+                            >
+                              <span>{cat.name}</span>
+                              <ArrowUpRight className="w-3 h-3 text-gray-400 opacity-60" />
+                            </div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
 
+              if (link.label === "Gallery") {
+                return (
+                  <div
+                    key={link.label}
+                    className="relative py-1"
+                    onMouseEnter={() => setActiveDropdown(link.label)}
+                    onMouseLeave={() => setActiveDropdown(null)}
+                  >
+                    <button
+                      onClick={() => handleNavClick(link.path)}
+                      className={`flex items-center gap-1 text-[11px] tracking-[0.12em] uppercase font-sans-luxury font-semibold transition-all duration-200 relative group ${
+                        location.pathname.includes('/gallery') ? "text-[#C8A96A]" : "text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white"
+                      }`}
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown className="w-3 h-3 text-[#C8A96A] group-hover:rotate-180 transition-transform duration-200" />
+                      <span className={`absolute -bottom-1 left-0 h-[1.5px] bg-[#C8A96A] transition-all duration-200 ${location.pathname.includes('/gallery') ? "w-full" : "w-0 group-hover:w-full"}`} />
+                    </button>
 
-            <button
-              onClick={() => handleNavClick('/', 'why-choose-us')}
-              className="hover:text-[#C8A96A] transition-colors"
-            >
-              Choose Us
-            </button>
+                    <AnimatePresence>
+                      {isDropdownOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full -left-6 w-56 bg-white dark:bg-[#16161a] border border-gray-200 dark:border-white/10 rounded-xl p-2.5 text-gray-900 dark:text-white space-y-1 z-50 shadow-xl backdrop-blur-xl"
+                        >
+                          <div className="px-2.5 py-1 text-[9px] uppercase tracking-widest text-[#C8A96A] font-bold border-b border-gray-100 dark:border-white/5 mb-1">
+                            {link.label}
+                          </div>
+                          {[
+                            { name: "All Slabs", param: "All" },
+                            { name: "Mines & Mining", param: "Mines" },
+                            { name: "Factory Operations", param: "Factory" },
+                            { name: "Machines & Saws", param: "Machines" },
+                            { name: "Finished Projects", param: "Projects" },
+                          ].map((cat) => (
+                            <div
+                              key={cat.param}
+                              onClick={() => handleNavClick(`/gallery?category=${cat.param}`)}
+                              className="px-2.5 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-white/5 cursor-pointer transition-all flex items-center justify-between text-xs font-medium text-gray-700 dark:text-gray-300 hover:text-[#C8A96A]"
+                            >
+                              <span>{cat.name}</span>
+                              <ArrowUpRight className="w-3 h-3 text-gray-400 opacity-60" />
+                            </div>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
 
-            <button
-              onClick={() => handleNavClick('/', 'showrooms')}
-              className="hover:text-[#C8A96A] transition-colors"
-            >
-              Showrooms
-            </button>
+              return (
+                <button
+                  key={link.label}
+                  onClick={() => handleNavClick(link.path, link.hash)}
+                  className="relative group text-[11px] tracking-[0.12em] uppercase font-sans-luxury font-semibold transition-all duration-200 py-1"
+                >
+                  <span className={isActive ? "text-[#C8A96A]" : "text-gray-700 dark:text-gray-200 hover:text-black dark:hover:text-white"}>
+                    {link.label}
+                  </span>
+                  <span className={`absolute -bottom-1 left-0 h-[1.5px] bg-[#C8A96A] transition-all duration-200 ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
+                </button>
+              );
+            })}
+          </div>
 
-            <button
-              onClick={() => handleNavClick('/', 'contact')}
-              className="hover:text-[#C8A96A] transition-colors"
-            >
-              Contact
-            </button>
-
-            <button
-              onClick={() => handleNavClick('/admin')}
-              className="hover:text-[#C8A96A] transition-colors flex items-center gap-1"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#C8A96A]" />
-              <span>Admin</span>
-            </button>
-          </nav>
-
-          {/* Minimal Right Actions */}
-          <div className="flex items-center space-x-3">
-            {/* Search */}
+          {/* ── RIGHT SECTION: Action Icons & Gold CTA Pill ── */}
+          <div className="hidden md:flex items-center gap-2.5 shrink-0">
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-colors"
+              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
               title="Search"
             >
-              <Search className="w-4 h-4" />
+              <Search className="w-3.5 h-3.5" />
             </button>
 
-            {/* Dark Mode */}
-            <button
-              onClick={toggleDarkMode}
-              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-colors"
-              title="Theme Toggle"
-            >
-              {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            {/* Cart Box */}
             <button
               onClick={() => navigate('/booking-box')}
-              className="relative p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-colors"
+              className="relative p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
               title="Booking Box"
             >
-              <Package className="w-4 h-4" />
+              <Heart className="w-3.5 h-3.5" />
               {sampleCart.length > 0 && (
-                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#C8A96A]" />
+                <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#C8A96A] text-black text-[8px] font-bold flex items-center justify-center">
+                  {sampleCart.length}
+                </span>
               )}
             </button>
 
-            {/* Minimal Gold Border CTA Button */}
+            <button
+              onClick={toggleDarkMode}
+              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
+              title="Theme Toggle"
+            >
+              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
             <button
               onClick={() => setIsConsultationModalOpen(true)}
-              className="hidden sm:inline-block border border-[#C8A96A] text-[#C8A96A] hover:bg-[#C8A96A] hover:text-black transition-all text-xs tracking-widest font-semibold uppercase px-4 py-2 rounded-lg"
+              className="px-4 py-1.5 rounded-full bg-[#C8A96A] hover:bg-[#D8B98A] text-black font-sans-luxury text-[10px] tracking-wider uppercase font-bold shadow-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-1.5"
             >
-              Book Consultation
-            </button>
-
-            {/* Mobile Hamburger Toggle */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-gray-900 dark:text-white"
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <span>Book Visit</span>
+              <ArrowUpRight className="w-3 h-3" />
             </button>
           </div>
-        </div>
-      </header>
 
-      {/* Minimal Mobile Drawer */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-x-0 top-[64px] z-40 bg-white dark:bg-[#0D0D0F] border-b border-gray-200 dark:border-white/10 p-5 lg:hidden text-gray-900 dark:text-white space-y-4"
-          >
-            <div className="flex flex-col space-y-3 font-sans-luxury text-xs font-semibold uppercase tracking-wider">
-              <button
-                onClick={() => handleNavClick('/')}
-                className="text-left py-2 border-b border-gray-100 dark:border-white/5 hover:text-[#C8A96A]"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => handleNavClick('/products')}
-                className="text-left py-2 border-b border-gray-100 dark:border-white/5 hover:text-[#C8A96A]"
-              >
-                Collections
-              </button>
-              <button
-                onClick={() => handleNavClick('/', 'why-choose-us')}
-                className="text-left py-2 border-b border-gray-100 dark:border-white/5 hover:text-[#C8A96A]"
-              >
-                Choose Us
-              </button>
-              <button
-                onClick={() => handleNavClick('/', 'contact')}
-                className="text-left py-2 border-b border-gray-100 dark:border-white/5 hover:text-[#C8A96A]"
-              >
-                Contact
-              </button>
-              <button
-                onClick={() => handleNavClick('/admin')}
-                className="text-left py-2 text-[#C8A96A] font-bold flex items-center gap-2"
-              >
-                <ShieldCheck className="w-4 h-4" />
-                <span>Admin Panel</span>
-              </button>
-            </div>
-
+          {/* Mobile Actions */}
+          <div className="flex md:hidden items-center gap-2">
             <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                setIsConsultationModalOpen(true);
-              }}
-              className="w-full py-2.5 rounded-lg border border-[#C8A96A] text-[#C8A96A] hover:bg-[#C8A96A] hover:text-black transition-all text-xs uppercase tracking-widest font-semibold"
+              onClick={() => setIsConsultationModalOpen(true)}
+              className="px-3 py-1 bg-[#C8A96A] text-black font-sans-luxury text-[9px] tracking-wider uppercase rounded-full font-bold shadow-sm"
             >
-              Book Consultation
+              Book
             </button>
-          </motion.div>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="text-gray-800 dark:text-white p-1"
+              aria-label="Toggle Menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </nav>
+      </motion.header>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+              onClick={() => setIsOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-[340px] bg-white dark:bg-[#121215] border-r border-gray-200 dark:border-white/10 rounded-r-2xl shadow-xl md:hidden flex flex-col pt-5 pb-5 overflow-y-auto"
+            >
+              <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-white/10">
+                <span className="font-cinzel text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                  SABU GRANITE
+                </span>
+                <button onClick={() => setIsOpen(false)}>
+                  <X className="w-4 h-4 text-gray-700 dark:text-white" />
+                </button>
+              </div>
+              <div className="flex-grow py-4 flex flex-col gap-1 px-4">
+                {mobileMenuItems.map((item) => (
+                  <button
+                    key={item.label}
+                    onClick={() => handleNavClick(item.path, item.hash)}
+                    className="w-full text-left py-2.5 px-3 rounded-lg text-xs font-semibold text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 flex items-center gap-2.5"
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
   );
 };
+export default Navbar;

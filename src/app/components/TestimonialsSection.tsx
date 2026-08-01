@@ -28,7 +28,7 @@ export const TestimonialsSection: React.FC = () => {
             Client Reviews and Feedback
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-base font-sans-luxury">
-            Hear from our happy customers who trust Ashapura Tiles & Granite for quality products, great service, and reliable support.
+            Hear from our happy customers who trust Sabu Granite for quality products, great service, and reliable support.
           </p>
         </div>
 

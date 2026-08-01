@@ -335,7 +335,7 @@ export const AdminPage: React.FC = () => {
           <div className="p-6 border-b border-gray-200 dark:border-gray-800/80 flex items-center justify-between">
             {!isSidebarCollapsed && (
               <span className="font-serif-luxury text-base font-bold tracking-tight text-[#C8A96A] truncate">
-                ASHAPURA ATELIER
+                SABU GRANITE
               </span>
             )}
             {/* Collapse button - hidden on mobile, only desktop */}

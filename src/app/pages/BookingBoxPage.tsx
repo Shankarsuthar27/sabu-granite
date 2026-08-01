@@ -61,7 +61,7 @@ export const BookingBoxPage: React.FC = () => {
 
     // Format WhatsApp message redirect
     const chipsList = sampleCart.map((item) => `• ${item.name} (${item.category})`).join('\n');
-    const messageText = `Hi Ashapura Granite, I would like to order a complimentary Luxury Booking Box.
+    const messageText = `Hi Sabu Granite, I would like to order a complimentary Luxury Booking Box.
 
 *Shipping Details:*
 • Name: ${formData.name}

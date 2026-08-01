@@ -98,17 +98,19 @@ export const Footer: React.FC = () => {
           {/* Col 1 & 2: Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src="/Gemini_Generated_Image_4e58ka4e58ka4e58.png"
-                alt="Ashapura Tiles & Granite Logo"
-                className="w-11 h-11 object-cover rounded-xl border border-[#C8A96A]/40 shadow-lg"
-              />
+              <div className="w-20 h-10 overflow-hidden bg-white rounded-lg border border-[#C8A96A]/40 shadow-lg flex items-center justify-center">
+                <img
+                  src="/new logo.png"
+                  alt="Sabu Granite Logo"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
               <div>
                 <span className="font-cinzel text-2xl font-bold text-white tracking-wider">
-                  ASHAPURA
+                  SABU GRANITE
                 </span>
                 <span className="block text-[9px] uppercase tracking-[0.25em] text-[#C8A96A] font-semibold">
-                  Tiles & Granite Atelier
+                  Granite & Natural Stone Atelier
                 </span>
               </div>
             </div>
@@ -193,7 +195,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar Copyright */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
-          <p>© 2026 Ashapura tiles and granite. build by ASHTASOFT.</p>
+          <p>© 2026 Sabu Granite Industries. build by ASHTASOFT.</p>
           <div className="flex items-center space-x-6">
             <span className="hover:underline cursor-pointer">Privacy Policy</span>
             <span className="hover:underline cursor-pointer">Terms of Specification</span>

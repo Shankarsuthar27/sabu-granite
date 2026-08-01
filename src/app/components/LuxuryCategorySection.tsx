@@ -11,23 +11,23 @@ export interface CategoryItem {
 
 // Custom line-art gold icons tailored for luxury tiles, marble, granite & sanitaryware
 const FloorTilesIcon = () => (
-  <img  src="floor tile.jpg" alt="" />
+  <img src="hh.jpeg" alt="Floor Tiles" className="w-full h-full object-cover" />
 );
 
 const WallTilesIcon = () => (
-  <img src="wall tile.webp" alt="" />
+  <img src="main/2.jpg" alt="Wall Tiles" className="w-full h-full object-cover" />
 );
 
 const GraniteIcon = () => (
- <img src="Baghera-Black-Granite.webp" alt="" />
+ <img src="main/main.jpg" alt="Granite" className="w-full h-full object-cover" />
 );
 
 const MarbleIcon = () => (
-  <img src="China-White.webp" alt="" />
+  <img src="main/4.jpg" alt="Marble" className="w-full h-full object-cover" />
 );
 
 const SanitaryIcon = () => (
-  <img src="sanitary.webp" alt="" />
+  <img src="main/s.jpg" alt="Sanitary Items" className="w-full h-full object-cover" />
 );
 
 const CATEGORIES: CategoryItem[] = [
@@ -86,9 +86,9 @@ export const LuxuryCategorySection: React.FC = () => {
             >
               {/* 110px x 110px Square Container with 16px Rounded Radius & Gold Border */}
               <div
-                className="w-[110px] h-[110px]  bg-[#141414] border border-[#D4A537]/40 group-hover:border-[#D4A537] flex items-center justify-center transition-all duration-300 group-hover:-translate-y-2.5 group-hover:shadow-[0_0_30px_rgba(212,165,55,0.35)] group-hover:bg-[#1A1812]"
+                className="w-[110px] h-[110px] rounded-[16px] overflow-hidden bg-[#141414] border border-[#D4A537]/40 group-hover:border-[#D4A537] flex items-center justify-center transition-all duration-300 group-hover:-translate-y-2.5 group-hover:shadow-[0_0_30px_rgba(212,165,55,0.45)] group-hover:bg-[#1A1812]"
               >
-                <div className="transition-transform duration-300 group-hover:scale-110">
+                <div className="w-full h-full transition-transform duration-500 group-hover:scale-110">
                   {cat.icon}
                 </div>
               </div>

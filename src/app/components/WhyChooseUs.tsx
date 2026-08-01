@@ -56,10 +56,10 @@ export const WhyChooseUs: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-xs uppercase tracking-widest text-[#C8A96A] font-bold inline-flex items-center gap-2">
-            Ashapura granite
+            Sabu Granite
           </span>
           <h2 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight">
-            Ashapura Granite has a large collection of designs.
+            Sabu Granite has a large collection of designs.
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-base font-sans-luxury">
             Architects & Designers Choose Us.

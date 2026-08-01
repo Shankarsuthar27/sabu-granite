@@ -92,10 +92,10 @@ export interface BlogArticle {
 export const STONE_CATEGORIES: StoneCategory[] = [
   {
     id: 'floor-tiles',
-    name: 'Floor Tiles',
+    name: 'Red granite',
     tagline: 'Precision Vitrified Floor Surfaces',
     description: 'Best Floor Tiles Available',
-    image: './t1.jpeg',
+    image: 'main/Lakha-Red-Granite-.jpg',
     count: 140,
     keyFeatures: []
   },
@@ -104,7 +104,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Wall Tiles',
     tagline: 'Artisan Ceramic & Decor Walls',
     description: 'Hand-glazed Moroccan zellige wall tiles, 3D ceramic accents, and high-gloss feature wall tiles designed for kitchens and bathrooms.',
-    image: './tiles.jpg',
+    image: 'main/2.jpg',
     count: 115,
     keyFeatures: []
   },
@@ -113,7 +113,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Granite',
     tagline: 'Unyielding Geological Strength',
     description: 'All Types of Granites in best quality',
-    image: './m1.jpeg',
+    image: 'main/main.jpg',
     count: 98,
     keyFeatures: []
   },
@@ -122,7 +122,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Marble',
     tagline: 'Timeless Italian & Greek Elegance',
     description: 'All Types of Marbles',
-    image: './g1.jpeg',
+    image: 'main/4.jpg',
     count: 124,
     keyFeatures: []
   },
@@ -131,7 +131,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Sanitary Items',
     tagline: 'Luxury Showroom Sanitaryware & Fixtures',
     description: 'All Sanitary items',
-    image: './s.jpeg',
+    image: 'main/s.jpg',
     count: 85,
     keyFeatures: []
   }
@@ -143,13 +143,13 @@ export const SHOWROOM_LOCATIONS: Showroom[] = [
   {
     id: 'Sirohi',
     city: 'Kalandari,Sirohi',
-    title: 'Ashapura tiles & Granite',
+    title: 'Sabu Granite Industries',
     address: 'Bhadriya Colony, Barloot Road, Kalandari, Sirohi (Rajasthan)',
     phone: '+919974617657',
     email: 'ny.showroom@aureliamarmi.com',
     hours: '9:00 AM - 9:00 PM',
     mapEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4707.7037408102!2d72.68602150894596!3d24.934680330458725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3943210077910b65%3A0x2247d600dd5e0d89!2sASHAPURA%20GRANITE%20%26%20TILES!5e0!3m2!1sen!2sin!4v1784791866363!5m2!1sen!2sin',
-    image: './main.jpeg',
+    image: 'main/main.jpg',
     coordinates: { lat: 24.9346803, lng: 72.6860215 },
     virtualTourAvailable: true
   }
@@ -248,14 +248,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '2 min read',
     date: 'July 18, 2026',
     author: 'Vikramaditya Sen',
-    authorRole: 'Principal Curator, Ashapura Granite',
+    authorRole: 'Principal Curator, Sabu Granite',
     summary: 'Discover how top designers use book-matched marble and warm tones to elevate modern luxury homes.',
     content: `Natural stone is the centerpiece of modern luxury interiors. Designers are choosing bold, sculptural slabs with dramatic veining.
 
 1. Book-Matching: Pairing adjacent slabs cut from the same block to mirror each other creates a striking focal point for accent walls and mandirs.
 2. Warm Gold Tones: Warm champagne and honey hues are replacing cool grey marbles, adding warmth to drawing rooms.
 3. Slim Porcelain: Lightweight, weather-resistant sintered slabs are popular for outdoor balconies and high-rise facades.`,
-    image: 'img1.jpeg',
+    image: 'main/images.jpg',
     tags: ['Marble', 'Calacatta', 'Bookmatching', 'Interior Design']
   },
   {
@@ -272,7 +272,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 
 1. Geology: Quartzite is formed from sandstone under intense heat and pressure, making it much harder than marble.
 2. Acid Resistance: Unlike calcite-based marble, quartzite does not etch or react when exposed to acids like lemon juice or vinegar.`,
-    image: 'img2.jpeg',
+    image: 'main/images5.jpg',
     tags: ['Quartzite', 'Kitchen Countertops', 'Material Science', 'Maintenance']
   },
   {
@@ -290,7 +290,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
 1. Neutral Cleaners: Avoid acidic cleaners like vinegar. Use pH-neutral stone soaps.
 2. Sealing: Apply hydrophobic sealants every 12 to 18 months to protect against stains.
 3. Clean Spills: Wipe away acidic liquids immediately with microfibre cloths.`,
-    image: 'img3.jpeg',
+    image: 'main/s1.jpg',
     tags: ['Stone Care', 'Sealing', 'Marble Maintenance']
   }
 ];

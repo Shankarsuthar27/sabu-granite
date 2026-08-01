@@ -67,7 +67,7 @@ export const SampleDrawer: React.FC = () => {
 
     // 3. Format WhatsApp Message
     const chipsList = sampleCart.map((item, idx) => `• ${item.name} (${item.category})`).join('\n');
-    const messageText = `Hi Ashapura Granite, I would like to order a complimentary Luxury Booking Box.
+    const messageText = `Hi Sabu Granite, I would like to order a complimentary Luxury Booking Box.
 
 *Shipping Details:*
 • Name: ${formData.name}

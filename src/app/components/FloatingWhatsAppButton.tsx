@@ -18,7 +18,7 @@ export const FloatingWhatsAppButton: React.FC = () => {
 
       {/* WhatsApp Direct Chat Button */}
       <a
-        href="https://wa.me/919974617657?text=Hi%20Ashapura%20Tiles%20%26%20Granite%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
+        href="https://wa.me/919974617657?text=Hi%20Sabu%20Granite%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
         target="_blank"
         rel="noopener noreferrer"
         className="w-13 h-13 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all border-2 border-white group relative p-3 animate-bounce"

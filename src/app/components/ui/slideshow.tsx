@@ -1,24 +1,33 @@
 import React, { useState } from "react";
 
 const slides = [
+    {
+    
+    img: "1.jpeg",
+    text: ["PREMIUM MARBLE", "EXCELLENCE"],
+  },
   {
     img: "main.jpeg",
     text: ["PREMIUM MARBLE", "EXCELLENCE"],
   },
   {
-    img: "g1.jpeg",
+    img: "main1.jpeg",
     text: ["TIMELESS STONE", "CRAFTSMANSHIP"],
   },
   {
-    img: "main2.jpeg",
+    img: "main3.jpeg",
     text: ["LUXURY GRANITE", "REDEFINED"],
   },
   { 
-    img: "main3.jpeg",
+    img: "main6.jpeg",
     text: ["NATURAL BEAUTY", "IN EVERY SLAB"],
   },
   {
-    img: "m1.jpeg",
+    img: "main7.jpeg",
+    text: ["HERITAGE QUARRY", "MASTERY"],
+  },
+    {
+    img: "./granite/main11.jpeg",
     text: ["HERITAGE QUARRY", "MASTERY"],
   },
 ];
