@@ -91,7 +91,7 @@ export const ProductDescriptionSection: React.FC<StoneProductData> = ({
     image:      [image],
     description,
     category,
-    brand:  { '@type': 'Brand', name: 'Ashapura Natural Stone' },
+    brand:  { '@type': 'Brand', name: 'Sabu Granite' },
     offers: {
       '@type':          'Offer',
       priceCurrency:    'INR',
@@ -99,7 +99,7 @@ export const ProductDescriptionSection: React.FC<StoneProductData> = ({
       priceValidUntil:  '2026-12-31',
       itemCondition:    'https://schema.org/NewCondition',
       availability:     inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      seller:           { '@type': 'Organization', name: 'Ashapura Natural Stone Industry' },
+      seller:           { '@type': 'Organization', name: 'Sabu Granite Industries' },
     },
     additionalProperty: specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
   };

@@ -3,12 +3,12 @@ import { Globe, Search, RefreshCw, CheckCircle2 } from 'lucide-react';
 
 export const SEOPanelView: React.FC = () => {
   const [seo, setSeo] = useState({
-    title: 'Ashapura Granite & Tiles | Premium Stone Atelier Jalore',
+    title: 'Sabu Granite | Premium Stone Atelier Jalore',
     description: 'Atelier of luxury marble, custom granite, book-matched quartzite slabs, and vitrified floor tiles sourced from premium quarry origins.',
     keywords: 'granite jalore, marble slabs, double charge tiles, sanitary products, bookmatch marble, luxury stone',
-    canonical: 'https://ashapuragranite.in',
+    canonical: 'https://sabugranite.in',
     robots: 'index, follow',
-    sitemapUrl: 'https://ashapuragranite.in/sitemap.xml'
+    sitemapUrl: 'https://sabugranite.in/sitemap.xml'
   });
 
   const [saved, setSaved] = useState(false);
@@ -116,10 +116,10 @@ export const SEOPanelView: React.FC = () => {
 
           <div className="bg-white border border-gray-200 rounded-2xl p-5 font-sans space-y-1.5 text-left text-sm max-w-md shadow-sm">
             <div className="flex items-center gap-1.5 text-xs text-[#202124]">
-              <span className="bg-[#f1f3f4] p-1.5 rounded-full inline-block font-mono text-[10px]">AG</span>
+              <span className="bg-[#f1f3f4] p-1.5 rounded-full inline-block font-mono text-[10px]">SG</span>
               <div>
-                <span className="block text-[11px] leading-tight font-medium text-[#202124]">Ashapura Granite</span>
-                <span className="block text-[10px] text-[#5f6368] leading-none">https://ashapuragranite.in</span>
+                <span className="block text-[11px] leading-tight font-medium text-[#202124]">Sabu Granite</span>
+                <span className="block text-[10px] text-[#5f6368] leading-none">https://sabugranite.in</span>
               </div>
             </div>
             <a

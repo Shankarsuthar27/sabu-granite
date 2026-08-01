@@ -57,10 +57,10 @@ export const SampleDrawer: React.FC = () => {
 
     // 2. Store in local storage admin database before opening WhatsApp
     try {
-      const existing = localStorage.getItem('ashapura_sample_orders');
+      const existing = localStorage.getItem('sabu_sample_orders');
       const orders = existing ? JSON.parse(existing) : [];
       orders.unshift(orderData);
-      localStorage.setItem('ashapura_sample_orders', JSON.stringify(orders));
+      localStorage.setItem('sabu_sample_orders', JSON.stringify(orders));
     } catch (err) {
       console.error('Failed to store order in local storage admin database:', err);
     }
@@ -80,7 +80,9 @@ ${formData.notes ? `• Notes: ${formData.notes}\n` : ''}
 ${chipsList}
 
 Order ID: ${orderId}
-Thank you!`;
+Thank you!
+
+Powered by: Asthasoft® Technologies Pvt. Ltd.`;
 
     const whatsappUrl = `https://wa.me/919829227777?text=${encodeURIComponent(messageText)}`;
 

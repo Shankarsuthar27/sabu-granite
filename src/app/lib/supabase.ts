@@ -337,7 +337,7 @@ export async function resetAdminPassword(usernameOrEmail: string, token: string,
 }
 
 // Local storage session helpers
-const AUTH_STORAGE_KEY = 'ashapura_admin_auth';
+const AUTH_STORAGE_KEY = 'sabu_granite_admin_auth';
 
 export function getAdminAuth(): boolean {
   try {

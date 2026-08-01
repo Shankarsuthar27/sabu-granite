@@ -12,7 +12,7 @@ const WHATSAPP_NUMBER = '919829227777';
 
 function buildWhatsAppUrl(data: BookingData): string {
   const lines = [
-    '*New Booking Request — Ashapura Tiles & Marbles*',
+    '*New Booking Request — Sabu Granite*',
     '',
     '*Customer Details*',
     `Name: ${data.name}`,
@@ -27,6 +27,8 @@ function buildWhatsAppUrl(data: BookingData): string {
     data.message ? ` *Message*\n${data.message}` : '',
     '',
     ` Submitted: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
+    '',
+    'Powered by: Asthasoft® Technologies Pvt. Ltd.',
   ].filter(line => line !== undefined).join('\n');
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
@@ -345,8 +347,8 @@ export const ConsultationFormSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-xs text-gray-400 uppercase tracking-wider block">Email Us</span>
-                    <a href="mailto:info@ashapuratiles.com" className="font-bold text-base hover:text-[#C8A96A] transition-colors">
-                      info@ashapuratiles.com
+                    <a href="mailto:sabugranite@yahoo.co.in" className="font-bold text-base hover:text-[#C8A96A] transition-colors">
+                      sabugranite@yahoo.co.in
                     </a>
                   </div>
                 </div>

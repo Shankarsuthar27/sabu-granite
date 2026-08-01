@@ -17,7 +17,7 @@ export const MediaLibraryView: React.FC = () => {
     { id: '2', name: 'ceramic_wall_tiles.jpg', folder: 'Tiles', size: '940 KB', dimensions: '1200x900', url: './t1.jpeg', tags: ['Tiles', 'Ceramic'] },
     { id: '3', name: 'black_galaxy_detail.jpg', folder: 'Slabs', size: '2.4 MB', dimensions: '3000x1800', url: './img2.jpeg', tags: ['Granite', 'Black'] },
     { id: '4', name: 'jalore_showroom_facade.jpg', folder: 'Showroom', size: '1.2 MB', dimensions: '1920x1080', url: './img3.jpeg', tags: ['Showroom', 'Storefront'] },
-    { id: '5', name: 'ashapura_catalog_pdf.pdf', folder: 'Documents', size: '4.5 MB', dimensions: 'PDF File', url: '#', tags: ['Catalog', 'Brochure'] }
+    { id: '5', name: 'sabu_granite_catalog_pdf.pdf', folder: 'Documents', size: '4.5 MB', dimensions: 'PDF File', url: '#', tags: ['Catalog', 'Brochure'] }
   ]);
 
   const [folders, setFolders] = useState(['All', 'Slabs', 'Tiles', 'Showroom', 'Documents']);

@@ -247,7 +247,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                 {/* WhatsApp Enquire Button */}
                 <a
                   href={`https://wa.me/919829227777?text=${encodeURIComponent(
-                    `Hi Sabu Granite, I am interested in inquiring about ${product.name} (${product.category}). Price: ₹${product.price}/${product.unit}`
+                    `Hi Sabu Granite, I am interested in inquiring about ${product.name} (${product.category}). Price: ₹${product.price}/${product.unit}\n\nPowered by: Asthasoft® Technologies Pvt. Ltd.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

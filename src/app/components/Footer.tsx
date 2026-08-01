@@ -120,7 +120,7 @@ export const Footer: React.FC = () => {
             </p>
 
             <div className="flex items-center space-x-3 pt-2">
-              <a href="https://www.instagram.com/ashapura_tiles_kalandri1/" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-[#18181C] hover:bg-[#C8A96A] hover:text-black transition-colors">
+              <a href="https://www.instagram.com/sabu_granite/" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-[#18181C] hover:bg-[#C8A96A] hover:text-black transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
               <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-[#18181C] hover:bg-[#C8A96A] hover:text-black transition-colors">
@@ -187,7 +187,9 @@ export const Footer: React.FC = () => {
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#C8A96A] shrink-0" />
-                <span>concierge@aureliamarmi.com</span>
+                <a href="mailto:sabugranite@yahoo.co.in" className="hover:text-[#C8A96A] transition-colors">
+                  sabugranite@yahoo.co.in
+                </a>
               </p>
             </div>
           </div>

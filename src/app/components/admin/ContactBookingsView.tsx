@@ -242,7 +242,7 @@ export const ContactBookingsView: React.FC<ContactBookingsViewProps> = ({
                       </button>
                       <a
                         href={`https://wa.me/919829227777?text=${encodeURIComponent(
-                          `Following up on booking box ${order.id}`
+                          `Following up on booking box ${order.id}\n\nPowered by: Asthasoft® Technologies Pvt. Ltd.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

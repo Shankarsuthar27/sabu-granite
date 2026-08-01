@@ -388,7 +388,7 @@ export const ProductsPage: React.FC = () => {
                     {/* Contact Options */}
                     <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/919829227777?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${product.name} (${product.category}).`)}`}
+                        href={`https://wa.me/919829227777?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${product.name} (${product.category}).\n\nPowered by: Asthasoft® Technologies Pvt. Ltd.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow-none"

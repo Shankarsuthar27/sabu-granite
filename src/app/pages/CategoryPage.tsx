@@ -122,7 +122,7 @@ export const CategoryPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/919829227777?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${slab.name} (${slab.category}).`)}`}
+                        href={`https://wa.me/919829227777?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${slab.name} (${slab.category}).\n\nPowered by: Asthasoft® Technologies Pvt. Ltd.`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1 transition-all"

@@ -6,7 +6,7 @@ import {
 export const UserManagementView: React.FC = () => {
   // Mock users
   const [users, setUsers] = useState([
-    { id: '1', name: 'Shankar Suthar', role: 'Super Admin', email: 'shankar@ashapuragranite.in', status: 'Active' },
+    { id: '1', name: 'Shankar Suthar', role: 'Super Admin', email: 'sabugranite@yahoo.co.in', status: 'Active' },
     { id: '2', name: 'Victoria Sterling', role: 'Editor', email: 'victoria@sterlingdesign.com', status: 'Active' },
     { id: '3', name: 'Dr. Alessandro Conti', role: 'Manager', email: 'alessandro@quarrylabs.it', status: 'Inactive' }
   ]);

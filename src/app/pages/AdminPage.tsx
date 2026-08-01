@@ -97,7 +97,7 @@ export const AdminPage: React.FC = () => {
   // Sample Orders (localStorage Database fallback)
   const [sampleOrders, setSampleOrders] = useState<any[]>(() => {
     try {
-      const saved = localStorage.getItem('ashapura_sample_orders');
+      const saved = localStorage.getItem('sabu_sample_orders');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -120,7 +120,7 @@ export const AdminPage: React.FC = () => {
   useEffect(() => {
     if (activeTab === 'bookings') {
       try {
-        const saved = localStorage.getItem('ashapura_sample_orders');
+        const saved = localStorage.getItem('sabu_sample_orders');
         setSampleOrders(saved ? JSON.parse(saved) : []);
       } catch (e) {
         console.error(e);
@@ -141,7 +141,7 @@ export const AdminPage: React.FC = () => {
       const updated = sampleOrders.filter(o => o.id !== orderId);
       setSampleOrders(updated);
       try {
-        localStorage.setItem('ashapura_sample_orders', JSON.stringify(updated));
+        localStorage.setItem('sabu_sample_orders', JSON.stringify(updated));
         triggerNotification('Sample request deleted.');
       } catch (e) {
         console.error(e);

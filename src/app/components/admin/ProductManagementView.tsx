@@ -142,7 +142,7 @@ export const ProductManagementView: React.FC<ProductManagementViewProps> = ({
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `Ashapura_Products_Catalog_${Date.now()}.csv`);
+    link.setAttribute("download", `Sabu_Granite_Products_Catalog_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

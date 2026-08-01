@@ -2008,7 +2008,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "FB IMG 1477367694373.jpg",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2025,7 +2025,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "IMG 20160914 WA0021.jpg",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2042,7 +2042,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "IMG 20160914 WA0022.jpg",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2059,7 +2059,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "IMG 20160914 WA0033.jpg",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2076,7 +2076,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "IMG 20161025 WA0027.jpg",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2093,7 +2093,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #6",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2110,7 +2110,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #7",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2127,7 +2127,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #8",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2144,7 +2144,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #9",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2161,7 +2161,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #10",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2178,7 +2178,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #11",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2195,7 +2195,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #12",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2212,7 +2212,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #13",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2229,7 +2229,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #14",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2246,7 +2246,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #15",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2263,7 +2263,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #16",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2280,7 +2280,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #17",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2297,7 +2297,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #18",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2314,7 +2314,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #19",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2331,7 +2331,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #20",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2348,7 +2348,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #21",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2365,7 +2365,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #22",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",
@@ -2382,7 +2382,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "title": "Quarry Excavation #23",
     "category": "Quarries & Mines",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium quarries & mines inventory, and factory excellence.",
-    "location": "Ashapura Quarry Site",
+    "location": "Sabu Mines Site",
     "tags": [
       "quarriesmines",
       "sabu",

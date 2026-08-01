@@ -6,11 +6,11 @@ import {
 
 export const SettingsView: React.FC = () => {
   const [siteInfo, setSiteInfo] = useState({
-    name: 'Ashapura Tiles & Granite',
-    email: 'info@ashapuragranite.in',
+    name: 'Sabu Granite Industries',
+    email: 'sabugranite@yahoo.co.in',
     phone: '+91 98292 27777',
     whatsapp: '+91 98292 27777',
-    address: 'Atelier Ashapura Granite, Industrial Area, Jalore, Rajasthan - 343001',
+    address: 'F-113, RIICO industrial Area, Phase III, Jalore, Rajasthan - 343001',
     mapsUrl: 'https://www.google.com/maps/embed?...',
     accentColor: '#C8A96A',
     fontStyle: 'serif-luxury'
@@ -31,7 +31,7 @@ export const SettingsView: React.FC = () => {
     setTimeout(() => {
       setIsBackingUp(false);
       setBackupDate(new Date().toLocaleString());
-      alert('Local Storage and Database Catalog Backup complete!\nFile: ashapura_backup_v3.json has been generated successfully.');
+      alert('Local Storage and Database Catalog Backup complete!\nFile: sabu_granite_backup_v3.json has been generated successfully.');
     }, 2000);
   };
 
