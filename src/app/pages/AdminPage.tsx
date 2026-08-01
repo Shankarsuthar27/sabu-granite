@@ -314,7 +314,7 @@ export const AdminPage: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0A0A0C] text-gray-900 dark:text-[#E5E5E7] flex flex-row overflow-hidden font-sans-luxury">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-[#0A0A0C] text-gray-900 dark:text-[#E5E5E7] flex flex-row overflow-hidden font-sans-luxury pt-20 sm:pt-24">
       
       {/* ───────────────── COLLAPSIBLE SIDEBAR ───────────────── */}
       {/* Mobile Sidebar backdrop */}
@@ -332,11 +332,17 @@ export const AdminPage: React.FC = () => {
       } w-64`}>
         <div className="flex flex-col flex-1 overflow-y-auto">
           {/* Logo Brand Title */}
-          <div className="p-6 border-b border-gray-200 dark:border-gray-800/80 flex items-center justify-between">
+          <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-800/80 flex items-center justify-between gap-2.5">
             {!isSidebarCollapsed && (
-              <span className="font-serif-luxury text-base font-bold tracking-tight text-[#C8A96A] truncate">
-                SABU GRANITE
-              </span>
+              <div className="flex items-center gap-2.5 overflow-hidden">
+                <img src="/new logo.png" alt="Sabu Granite Logo" className="h-8 sm:h-9 w-auto object-contain shrink-0" />
+                <span className="font-serif-luxury text-sm font-bold tracking-tight text-[#C8A96A] truncate">
+                  SABU GRANITE
+                </span>
+              </div>
+            )}
+            {isSidebarCollapsed && (
+              <img src="/new logo.png" alt="Sabu Granite Logo" className="h-7 w-auto object-contain mx-auto" />
             )}
             {/* Collapse button - hidden on mobile, only desktop */}
             <button

@@ -50,6 +50,7 @@ export const Navbar: React.FC = () => {
     { label: "Services", path: "/#services", hash: "services" },
     { label: "About", path: "/#about", hash: "about" },
     { label: "Contact", path: "/#contact", hash: "contact" },
+    { label: "Admin", path: "/admin" },
   ];
 
   // Mobile menu items
@@ -81,6 +82,7 @@ export const Navbar: React.FC = () => {
     },
     { label: "Services", icon: <Users className="w-4 h-4 text-[#C8A96A]" />, path: "/#services", hash: "services" },
     { label: "Contact Us", icon: <Mail className="w-4 h-4 text-[#C8A96A]" />, path: "/#contact", hash: "contact" },
+    { label: "Admin Panel", icon: <User className="w-4 h-4 text-[#C8A96A]" />, path: "/admin" },
   ];
 
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
@@ -143,11 +145,11 @@ export const Navbar: React.FC = () => {
             onClick={() => handleNavClick('/')}
             className="flex items-center gap-2.5 cursor-pointer group shrink-0"
           >
-            <div className="relative w-10 h-7 overflow-hidden bg-white rounded-full border border-[#C8A96A]/50 transition-transform duration-300 group-hover:scale-105 flex items-center justify-center shadow-sm">
+            <div className="relative w-12 h-9 sm:w-14 sm:h-10 overflow-hidden transition-transform duration-300 group-hover:scale-105 flex items-center justify-center">
               <img
                 src="/new logo.png"
                 alt="Sabu Granite Logo"
-                className="w-full h-auto object-cover p-0.5"
+                className="w-full h-full object-contain"
               />
             </div>
             <div className="flex flex-col">
@@ -307,6 +309,14 @@ export const Navbar: React.FC = () => {
             </button>
 
             <button
+              onClick={() => navigate('/admin')}
+              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
+              title="Admin Panel"
+            >
+              <User className="w-3.5 h-3.5" />
+            </button>
+
+            <button
               onClick={toggleDarkMode}
               className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
               title="Theme Toggle"
@@ -369,16 +379,67 @@ export const Navbar: React.FC = () => {
                 </button>
               </div>
               <div className="flex-grow py-4 flex flex-col gap-1 px-4">
-                {mobileMenuItems.map((item) => (
-                  <button
-                    key={item.label}
-                    onClick={() => handleNavClick(item.path, item.hash)}
-                    className="w-full text-left py-2.5 px-3 rounded-lg text-xs font-semibold text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 flex items-center gap-2.5"
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </button>
-                ))}
+                {mobileMenuItems.map((item) => {
+                  const hasSubmenu = item.submenu && item.submenu.length > 0;
+                  const isExpanded = expandedItems[item.label];
+
+                  return (
+                    <div key={item.label} className="w-full">
+                      {hasSubmenu ? (
+                        <div>
+                          <div className="flex items-center justify-between w-full py-2.5 px-3 rounded-lg text-xs font-semibold text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5">
+                            <button
+                              onClick={() => handleNavClick(item.path, item.hash)}
+                              className="flex items-center gap-2.5 flex-1 text-left"
+                            >
+                              {item.icon}
+                              <span>{item.label}</span>
+                            </button>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(item.label);
+                              }}
+                              className="p-1.5 hover:text-[#C8A96A] transition-colors rounded-full"
+                              aria-label={`Toggle ${item.label} dropdown`}
+                            >
+                              <ChevronDown className={`w-3.5 h-3.5 text-[#C8A96A] transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+                            </button>
+                          </div>
+                          <AnimatePresence>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.2 }}
+                                className="pl-9 pr-3 py-1 space-y-1 overflow-hidden"
+                              >
+                                {item.submenu.map((sub) => (
+                                  <button
+                                    key={sub.label}
+                                    onClick={() => handleNavClick(sub.path)}
+                                    className="w-full text-left py-1.5 px-2.5 rounded-md text-[11px] font-medium text-gray-600 dark:text-gray-400 hover:text-[#C8A96A] dark:hover:text-[#C8A96A] hover:bg-gray-50 dark:hover:bg-white/5 flex items-center justify-between transition-colors"
+                                  >
+                                    <span>{sub.label}</span>
+                                  </button>
+                                ))}
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => handleNavClick(item.path, item.hash)}
+                          className="w-full text-left py-2.5 px-3 rounded-lg text-xs font-semibold text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 flex items-center gap-2.5"
+                        >
+                          {item.icon}
+                          <span>{item.label}</span>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </motion.div>
           </>

@@ -250,7 +250,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B1F44] via-[#0f2a5c] to-[#0B1F44] flex items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-[#0B1F44] via-[#0f2a5c] to-[#0B1F44] flex items-center justify-center px-4 pt-24 sm:pt-28 pb-12 relative overflow-hidden">
       {/* Background decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-[#EF233C]/5 rounded-full blur-3xl" />
@@ -303,12 +303,12 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onLoginSuccess }
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-            className="w-32 h-16 rounded-2xl bg-white border border-[#C8A96A]/30 mx-auto flex items-center justify-center shadow-2xl mb-4 overflow-hidden"
+            className="w-32 h-16 rounded-2xl bg-white border border-[#C8A96A]/30 mx-auto flex items-center justify-center shadow-2xl mb-4 overflow-hidden p-2"
           >
             <img
-              src="/logo.png"
+              src="/new logo.png"
               alt="Sabu Granite Logo"
-              className="w-full h-auto object-cover"
+              className="w-full h-full object-contain"
             />
           </motion.div>
           <h1 className="text-3xl font-bold text-white tracking-tight">Admin Portal</h1>
