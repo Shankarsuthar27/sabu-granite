@@ -177,7 +177,7 @@ export const Footer: React.FC = () => {
             <div className="space-y-2.5 text-xs text-gray-400">
               <p className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#C8A96A] shrink-0" />
-                <span>Bhadriya Colony, Barloot Road, Kalandari, Sirohi (Rajasthan)</span>
+                <span>F-113, RIICO industrial Area, Phase III , Jalore Rajasthan 343001</span>
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#C8A96A] shrink-0" />
