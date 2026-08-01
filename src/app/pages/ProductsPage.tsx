@@ -21,7 +21,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useNavigate, useLocation } from 'react-router';
 
 const COLOR_OPTIONS = ['All Colors', 'Black', 'White', 'Brown', 'Red', 'Pink', 'Green', 'Grey', 'Blue'];
-const CATEGORY_OPTIONS = ['All', 'Floor Tiles', 'Wall Tiles', 'Granite', 'Marble', 'Sanitary Items'];
+const CATEGORY_OPTIONS = ['All', 'Red Granite', 'Wall Tiles', 'Granite', 'Marble', 'Sanitary Items'];
 const SORT_OPTIONS = [
   { label: 'Featured', value: 'featured' },
   { label: 'Price Low to High', value: 'price-asc' },
@@ -166,17 +166,21 @@ export const ProductsPage: React.FC = () => {
   }, [allProducts, quickViewProduct]);
 
   return (
-    <div className="min-h-screen bg-[#FFFFFF] text-[#0B1F44] font-sans-luxury py-10">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0B1F44] font-sans-luxury pt-24 sm:pt-32 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* 1. PRODUCTS HEADER SECTION */}
         <div className="space-y-8">
           {/* Header Title & Tagline */}
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            
-            <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold text-[#0B1F44] tracking-tight mb-12">
+          <div className="text-center max-w-3xl mx-auto space-y-3 pt-2">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-[#C8A96A]/10 text-[#C8A96A] font-bold text-xs uppercase tracking-widest border border-[#C8A96A]/20">
+              Sabu Granite Atelier Catalog
+            </span>
+            <h1 className="font-serif-luxury text-4xl sm:text-5xl font-bold text-[#0B1F44] tracking-tight">
               Granite, Marble & Tile Collection
             </h1>
-           
+            <p className="text-sm sm:text-base text-gray-500 max-w-xl mx-auto">
+              Explore our hand-selected inventory of natural granite slabs, book-matched marbles, artisan wall tiles, and sanitaryware.
+            </p>
           </div>
 
           {/* Search Box (Large, Rounded Full Corners, Soft Shadow) */}

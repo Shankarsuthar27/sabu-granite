@@ -9,7 +9,7 @@ export const CategoriesBrandsView: React.FC = () => {
   
   // Custom mock nested subcategories
   const [nestedSubcategories, setNestedSubcategories] = useState<Record<string, string[]>>({
-    'floor-tiles': ['Vitrified Tiles', 'Double Charge Tiles', 'Polished Glazed Vitrified Tiles (PGVT)'],
+    'red-granite': ['Lakha Red Granite', 'Ruby Red Granite', 'Imperial Red Granite Slabs'],
     'wall-tiles': ['Ceramic Wall Tiles', 'Elevation Tiles', 'Mosaic Tiles', 'Subway Tiles'],
     'granite': ['South Granite Slabs', 'North Granite Slabs', 'Exotic Granite Slabs'],
     'marble': ['Italian Marble', 'Imported Marble Slabs', 'Indian Marble', 'Onyx Marble Slabs'],

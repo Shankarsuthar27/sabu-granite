@@ -62,7 +62,7 @@ function compressImage(file: File): Promise<string> {
 const PRESET_IMAGES = [
   { name: 'Italian White Marble', category: 'Marble', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85' },
   { name: 'Black Gold Granite', category: 'Granite', url: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85' },
-  { name: 'Statuario Carving Floor Tile', category: 'Floor Tiles', url: 'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1200&q=85' },
+  { name: 'Lakha Red Granite Slab', category: 'Red Granite', url: 'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=1200&q=85' },
   { name: 'Moroccan Zellige Wall Tile', category: 'Wall Tiles', url: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=85' },
   { name: 'Nordic Stone Sanitary Tub', category: 'Sanitary Items', url: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85' }
 ];
@@ -152,7 +152,7 @@ export const AdminPage: React.FC = () => {
   // Form State for Adding / Editing
   const initialFormState: Partial<StoneSlab> = {
     name: '',
-    category: 'Floor Tiles',
+    category: 'Red Granite',
     color: '',
     origin: '',
     finishes: ['Polished'],
@@ -560,7 +560,7 @@ export const AdminPage: React.FC = () => {
                       {editingSlab ? 'Edit Product Details' : 'Add New Product to Atelier Catalog'}
                     </h2>
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                      Fill in the details below to add Floor Tiles, Wall Tiles, Granite, Marble, or Sanitary Items.
+                      Fill in the details below to add Red Granite, Wall Tiles, Granite, Marble, or Sanitary Items.
                     </p>
                   </div>
                   {editingSlab && (
@@ -581,7 +581,7 @@ export const AdminPage: React.FC = () => {
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                       {[
-                        { label: 'Floor Tiles', icon: '🧱' },
+                        { label: 'Red Granite', icon: '🧱' },
                         { label: 'Wall Tiles', icon: '🪟' },
                         { label: 'Granite', icon: '🪨' },
                         { label: 'Marble', icon: '🏛️' },

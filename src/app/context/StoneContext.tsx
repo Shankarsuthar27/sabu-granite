@@ -43,6 +43,32 @@ interface StoneContextType {
 
 const StoneContext = createContext<StoneContextType | undefined>(undefined);
 
+const defaultContextValue: StoneContextType = {
+  darkMode: false,
+  toggleDarkMode: () => {},
+  sampleCart: [],
+  addSampleToCart: () => {},
+  removeSampleFromCart: () => {},
+  clearSampleCart: () => {},
+  isSampleDrawerOpen: false,
+  setIsSampleDrawerOpen: () => {},
+  selectedSlabForModal: null,
+  setSelectedSlabForModal: () => {},
+  isSearchOpen: false,
+  setIsSearchOpen: () => {},
+  toasts: [],
+  showToast: () => {},
+  isConsultationModalOpen: false,
+  setIsConsultationModalOpen: () => {},
+  presetConsultationSlab: null,
+  openConsultationWithSlab: () => {},
+  slabs: [],
+  addSlab: async () => {},
+  updateSlab: async () => {},
+  deleteSlab: async () => {},
+  resetSlabsToDefault: () => {}
+};
+
 const SLABS_STORAGE_KEY = 'sabu_slabs_v4';
 
 function loadInitialSlabs(): StoneSlab[] {
@@ -229,10 +255,11 @@ export const StoneProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
-export const useStone = () => {
+export const useStone = (): StoneContextType => {
   const context = useContext(StoneContext);
   if (!context) {
-    throw new Error('useStone must be used within a StoneProvider');
+    console.warn('useStone was invoked outside StoneProvider or during HMR update; returning fallback context.');
+    return defaultContextValue;
   }
   return context;
 };

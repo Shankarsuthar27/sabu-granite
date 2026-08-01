@@ -1,7 +1,7 @@
 export interface StoneSlab {
   id: string;
   name: string;
-  category: 'Floor Tiles' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
+  category: 'Red Granite' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
   color: string;
   origin: string;
   finishes: string[];
@@ -30,7 +30,7 @@ export interface StoneSlab {
 
 export interface StoneCategory {
   id: string;
-  name: 'Floor Tiles' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
+  name: 'Red Granite' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
   tagline: string;
   description: string;
   image: string;
@@ -91,10 +91,10 @@ export interface BlogArticle {
 
 export const STONE_CATEGORIES: StoneCategory[] = [
   {
-    id: 'floor-tiles',
-    name: 'Red granite',
-    tagline: 'Precision Vitrified Floor Surfaces',
-    description: 'Best Floor Tiles Available',
+    id: 'red-granite',
+    name: 'Red Granite',
+    tagline: 'Premium Natural Red Granite Slabs & Surfaces',
+    description: 'Best Quality Red Granite Available',
     image: 'main/Lakha-Red-Granite-.jpg',
     count: 140,
     keyFeatures: []
@@ -142,7 +142,7 @@ export const SLABS_DATA: StoneSlab[] = [];
 export const SHOWROOM_LOCATIONS: Showroom[] = [
   {
     id: 'Sirohi',
-    city: 'Kalandari,Sirohi',
+    city: 'Jalore',
     title: 'Sabu Granite Industries',
     address: 'F-113, RIICO industrial Area, Phase III , Jalore Rajasthan 343001',
     phone: '+919829227777',

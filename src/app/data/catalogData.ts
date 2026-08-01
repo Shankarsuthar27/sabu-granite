@@ -2,7 +2,7 @@ export interface CatalogProduct {
   id: number | string;
   slug: string;
   name: string;
-  category: 'Floor Tiles' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
+  category: 'Red Granite' | 'Wall Tiles' | 'Granite' | 'Marble' | 'Sanitary Items' | string;
   color: 'Black' | 'White' | 'Brown' | 'Red' | 'Pink' | 'Green' | 'Grey' | 'Blue' | string;
   price: number;
   unit: string; // "Per Square Foot"
@@ -108,7 +108,7 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     id: 4,
     slug: "royal-calacatta-oro-floor-tile",
     name: "Royal Calacatta Oro Vitrified Floor Tile",
-    category: "Floor Tiles",
+    category: "Red Granite",
     color: "White",
     colorHex: "#F3F4F6",
     price: 95,

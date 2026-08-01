@@ -308,13 +308,8 @@ export const Navbar: React.FC = () => {
               )}
             </button>
 
-            <button
-              onClick={() => navigate('/admin')}
-              className="p-2 text-gray-700 dark:text-gray-300 hover:text-[#C8A96A] transition-all rounded-full bg-gray-100/80 dark:bg-white/5 border border-gray-200/80 dark:border-white/10"
-              title="Admin Panel"
-            >
-              <User className="w-3.5 h-3.5" />
-            </button>
+           
+           
 
             <button
               onClick={toggleDarkMode}

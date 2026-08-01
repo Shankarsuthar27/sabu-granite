@@ -4,7 +4,7 @@ import { Globe, Search, RefreshCw, CheckCircle2 } from 'lucide-react';
 export const SEOPanelView: React.FC = () => {
   const [seo, setSeo] = useState({
     title: 'Sabu Granite | Premium Stone Atelier Jalore',
-    description: 'Atelier of luxury marble, custom granite, book-matched quartzite slabs, and vitrified floor tiles sourced from premium quarry origins.',
+    description: 'Atelier of luxury marble, custom granite, book-matched quartzite slabs, and red granite sourced from premium quarry origins.',
     keywords: 'granite jalore, marble slabs, double charge tiles, sanitary products, bookmatch marble, luxury stone',
     canonical: 'https://sabugranite.in',
     robots: 'index, follow',

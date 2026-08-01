@@ -331,16 +331,16 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#111111] text-[#F5F5F7] transition-colors duration-300 font-sans-luxury selection:bg-[#B68D5A]/30 selection:text-[#B68D5A] overflow-x-hidden relative">
+    <div className="min-h-screen bg-white text-gray-900 transition-colors duration-300 font-sans-luxury selection:bg-[#B68D5A]/30 selection:text-[#B68D5A] overflow-x-hidden relative">
       {/* Decorative blurred background circles */}
       <div className="absolute top-1/4 left-10 w-[500px] h-[500px] rounded-full bg-[#B68D5A]/5 blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-1/3 right-10 w-[600px] h-[600px] rounded-full bg-black/40 blur-[130px] pointer-events-none z-0" />
+      <div className="absolute bottom-1/3 right-10 w-[600px] h-[600px] rounded-full bg-gray-100 blur-[130px] pointer-events-none z-0" />
       
       {/* Radial gradient background */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(182,141,90,0.03)_0%,transparent_70%)] pointer-events-none z-0" />
       
       {/* Soft noise texture overlay */}
-      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] z-0" />
+      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay pointer-events-none bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:24px_24px] z-0" />
       
       {/* Toast Alert */}
       <AnimatePresence>
@@ -482,7 +482,7 @@ export default function GalleryPage() {
 
           {/* Bottom Transition - Elegant Curved Bottom SVG Divider */}
           <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-20 pointer-events-none">
-            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-8 sm:h-12 md:h-16 text-[#111111] fill-current">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-full h-8 sm:h-12 md:h-16 text-white fill-current">
               <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,55.05,18,83,26.16,149.77,45.74,219.09,56.3,289.31,56.44Z"></path>
             </svg>
           </div>
@@ -490,7 +490,7 @@ export default function GalleryPage() {
       </section>
 
       {/* Main Gallery Control Bar & Filter Bar */}
-      <section id="gallery-control-bar" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sticky top-20 z-40 bg-[#111111]/90 backdrop-blur-md border-b border-white/10">
+      <section id="gallery-control-bar" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sticky top-20 z-40 bg-white/90 backdrop-blur-md border-b border-gray-200/80">
         <div className="flex flex-col gap-6">
           {/* Top Controls: Search and Sort */}
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between w-full">
@@ -505,26 +505,26 @@ export default function GalleryPage() {
                   setSearchQuery(e.target.value);
                   setVisibleCount(10); // reset page count
                 }}
-                className="w-full pl-12 pr-4 py-3 rounded-2xl bg-[#161619] border border-white/10 text-xs focus:border-[#B68D5A] focus:outline-none focus:ring-1 focus:ring-[#B68D5A]/50 transition-all font-medium text-white placeholder:text-gray-500"
+                className="w-full pl-12 pr-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-xs focus:border-[#B68D5A] focus:outline-none focus:ring-1 focus:ring-[#B68D5A]/50 transition-all font-medium text-gray-900 placeholder:text-gray-400 focus:bg-white"
               />
             </div>
 
             {/* Sorting controls */}
             <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-gray-400 flex items-center gap-1.5 shrink-0">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-gray-500 flex items-center gap-1.5 shrink-0">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#B68D5A]" /> Sort By
               </span>
               <select
                 value={sortBy}
                 onChange={e => setSortBy(e.target.value)}
-                className="px-4 py-3 rounded-2xl bg-[#161619] border border-white/10 text-xs focus:border-[#B68D5A] focus:outline-none transition-all font-semibold text-white cursor-pointer"
+                className="px-4 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-xs focus:border-[#B68D5A] focus:outline-none transition-all font-semibold text-gray-900 cursor-pointer"
               >
-                <option value="newest" className="bg-[#161619]">Newest First</option>
-                <option value="oldest" className="bg-[#161619]">Oldest First</option>
-                <option value="popular" className="bg-[#161619]">Popularity</option>
-                <option value="title" className="bg-[#161619]">Title (A-Z)</option>
+                <option value="newest" className="bg-white">Newest First</option>
+                <option value="oldest" className="bg-white">Oldest First</option>
+                <option value="popular" className="bg-white">Popularity</option>
+                <option value="title" className="bg-white">Title (A-Z)</option>
               </select>
-              <div className="px-3.5 py-3 rounded-2xl bg-[#161619] border border-white/10 text-[11px] font-mono text-[#B68D5A]">
+              <div className="px-3.5 py-3 rounded-2xl bg-gray-50 border border-gray-200 text-[11px] font-mono text-[#B68D5A] font-bold">
                 {filteredAndSortedImages.length} Matches
               </div>
             </div>
@@ -544,7 +544,7 @@ export default function GalleryPage() {
                   className={`relative px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase whitespace-nowrap transition-all duration-300 flex items-center gap-1.5 ${
                     active 
                       ? 'text-white' 
-                      : 'bg-[#161619] border border-white/10 text-gray-300 hover:border-[#B68D5A] hover:text-white'
+                      : 'bg-gray-100 border border-gray-200 text-gray-700 hover:border-[#B68D5A] hover:text-black'
                   }`}
                 >
                   {/* Dynamic background slider using Framer Motion */}
@@ -557,7 +557,7 @@ export default function GalleryPage() {
                   )}
                   <span className="relative z-10">{category}</span>
                   <span className={`relative z-10 text-[9px] px-1.5 py-0.5 rounded-full font-mono ${
-                    active ? 'bg-black/40 text-white' : 'bg-white/10 text-gray-400'
+                    active ? 'bg-black/30 text-white' : 'bg-gray-200 text-gray-600'
                   }`}>
                     {count}
                   </span>
@@ -610,9 +610,9 @@ export default function GalleryPage() {
                     viewport={{ once: true, margin: "-50px" }}
                     variants={cardVariants}
                     onClick={() => setSelectedImage(image)}
-                    className="relative rounded-[24px] overflow-hidden bg-[#18181C] border border-white/10 dark:border-white/5 hover:border-[#B68D5A]/50 shadow-lg hover:shadow-[0_20px_50px_rgba(182,141,90,0.25)] transition-all duration-500 cursor-pointer flex flex-col group cursor-zoom-in"
+                    className="relative rounded-[24px] overflow-hidden bg-white border border-gray-200/80 hover:border-[#B68D5A]/50 shadow-md hover:shadow-[0_20px_50px_rgba(182,141,90,0.18)] transition-all duration-500 cursor-pointer flex flex-col group cursor-zoom-in"
                   >
-                    <div className="relative overflow-hidden w-full bg-gray-150 dark:bg-black/40">
+                    <div className="relative overflow-hidden w-full bg-gray-100">
                       <img
                         src={image.src}
                         alt={image.title}
@@ -748,7 +748,7 @@ export default function GalleryPage() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-24 right-6 z-40 p-4 rounded-full bg-[#18181C] text-[#B68D5A] border border-white/10 shadow-2xl hover:-translate-y-1.5 hover:bg-[#B68D5A] hover:text-black transition-all duration-300 backdrop-blur-md"
+            className="fixed bottom-24 right-6 z-40 p-4 rounded-full bg-white text-[#B68D5A] border border-gray-200 shadow-2xl hover:-translate-y-1.5 hover:bg-[#B68D5A] hover:text-white transition-all duration-300 backdrop-blur-md"
             title="Back to Top"
           >
             <ArrowUp className="w-5 h-5" />

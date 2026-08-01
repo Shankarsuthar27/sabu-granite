@@ -229,7 +229,7 @@ export const ConsultationFormSection: React.FC = () => {
             className={inputClass}
           >
             <option value="">Select a product...</option>
-            <option>Floor Tiles</option>
+            <option>Red Granite</option>
             <option>Wall Tiles</option>
             <option>Granite</option>
             <option>Marble</option>

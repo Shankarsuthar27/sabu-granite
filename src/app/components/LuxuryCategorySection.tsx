@@ -12,7 +12,7 @@ export interface CategoryItem {
 // Custom line-art gold icons tailored for luxury tiles, marble, granite & sanitaryware
 
 const FloorTilesIcon = () => (
-  <img src="hh.jpeg" alt="Floor Tiles" className="w-full h-full object-cover" />
+  <img src="hh.jpeg" alt="Red Granite" className="w-full h-full object-cover" />
 );
 
 const WallTilesIcon = () => (
@@ -33,9 +33,9 @@ const SanitaryIcon = () => (
 
 const CATEGORIES: CategoryItem[] = [
   {
-    id: 'floor-tiles',
-    name: 'FLOOR TILES',
-    link: '/products?category=Floor+Tiles',
+    id: 'red-granite',
+    name: 'RED GRANITE',
+    link: '/products?category=Red+Granite',
     icon: <FloorTilesIcon />
   },
   {

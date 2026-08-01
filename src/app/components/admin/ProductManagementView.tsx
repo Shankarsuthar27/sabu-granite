@@ -172,7 +172,7 @@ export const ProductManagementView: React.FC<ProductManagementViewProps> = ({
               className="bg-gray-50 dark:bg-[#1A1A1F] border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-[#C8A96A]"
             >
               <option value="All">All Categories</option>
-              <option value="Floor Tiles">Floor Tiles</option>
+              <option value="Red Granite">Red Granite</option>
               <option value="Wall Tiles">Wall Tiles</option>
               <option value="Granite">Granite</option>
               <option value="Marble">Marble</option>
