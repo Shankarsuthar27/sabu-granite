@@ -82,7 +82,7 @@ ${chipsList}
 Order ID: ${orderId}
 Thank you!`;
 
-    const whatsappUrl = `https://wa.me/919974617657?text=${encodeURIComponent(messageText)}`;
+    const whatsappUrl = `https://wa.me/919829227777?text=${encodeURIComponent(messageText)}`;
 
     // 4. Trigger dispatch animations and open WhatsApp
     setIsSubmitted(true);

@@ -76,7 +76,7 @@ ${chipsList}
 Order ID: ${orderId}
 Thank you!`;
 
-    const whatsappUrl = `https://wa.me/919974617657?text=${encodeURIComponent(messageText)}`;
+    const whatsappUrl = `https://wa.me/919829227777?text=${encodeURIComponent(messageText)}`;
 
     setIsSubmitted(true);
     setTimeout(() => {

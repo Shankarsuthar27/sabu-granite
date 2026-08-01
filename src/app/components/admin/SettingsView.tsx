@@ -8,8 +8,8 @@ export const SettingsView: React.FC = () => {
   const [siteInfo, setSiteInfo] = useState({
     name: 'Ashapura Tiles & Granite',
     email: 'info@ashapuragranite.in',
-    phone: '+91 99746 17657',
-    whatsapp: '+91 99746 17657',
+    phone: '+91 98292 27777',
+    whatsapp: '+91 98292 27777',
     address: 'Atelier Ashapura Granite, Industrial Area, Jalore, Rajasthan - 343001',
     mapsUrl: 'https://www.google.com/maps/embed?...',
     accentColor: '#C8A96A',

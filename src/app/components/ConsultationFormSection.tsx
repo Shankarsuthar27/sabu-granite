@@ -8,7 +8,7 @@ import {
 import { motion, AnimatePresence } from 'motion/react';
 
 // ── WhatsApp number (international format, no + or spaces) ─────────────────
-const WHATSAPP_NUMBER = '919974617657';
+const WHATSAPP_NUMBER = '919829227777';
 
 function buildWhatsAppUrl(data: BookingData): string {
   const lines = [
@@ -197,7 +197,7 @@ export const ConsultationFormSection: React.FC = () => {
             id="booking-phone"
             type="tel"
             required
-            placeholder="+91 99746 17657"
+            placeholder="+91 98292 27777"
             value={formData.phone}
             onChange={set('phone')}
             className={inputClass}
@@ -333,8 +333,8 @@ export const ConsultationFormSection: React.FC = () => {
                   </div>
                   <div>
                     <span className="text-xs text-gray-400 uppercase tracking-wider block">Call / WhatsApp</span>
-                    <a href="tel:+919974617657" className="font-bold text-base text-[#C8A96A] hover:underline block">
-                      +91 99746 17657
+                    <a href="tel:+919829227777" className="font-bold text-base text-[#C8A96A] hover:underline block">
+                      +91 98292 27777
                     </a>
                   </div>
                 </div>

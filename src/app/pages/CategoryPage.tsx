@@ -122,7 +122,7 @@ export const CategoryPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2">
                       <a
-                        href={`https://wa.me/919974617657?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${slab.name} (${slab.category}).`)}`}
+                        href={`https://wa.me/919829227777?text=${encodeURIComponent(`Hi Sabu Granite, I am interested in ${slab.name} (${slab.category}).`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1 transition-all"
@@ -133,7 +133,7 @@ export const CategoryPage: React.FC = () => {
                         <span>WhatsApp</span>
                       </a>
                       <a
-                        href="tel:+919974617657"
+                        href="tel:+919829227777"
                         className="py-2 rounded-xl bg-stone-900 hover:bg-stone-850 border border-stone-800 text-[#C8A96A] font-bold text-[10px] uppercase tracking-wider flex items-center justify-center gap-1 transition-all"
                       >
                         <PhoneCall className="w-3.5 h-3.5 text-[#C8A96A]" />
