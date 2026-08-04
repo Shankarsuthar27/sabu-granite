@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
     { label: "Collections", path: "/products", hasMegaMenu: true },
     { label: "Gallery", path: "/gallery", hasDropdown: true },
     { label: "Products", path: "/products" },
-    { label: "Services", path: "/#services", hash: "services" },
+    { label: "Services", path: "/services" },
     { label: "About", path: "/#showrooms", hash: "showrooms" },
     { label: "Contact", path: "/#contact", hash: "contact" },
     { label: "Admin", path: "/admin" },
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
         { label: "Finished Projects", path: "/gallery?category=Projects" },
       ],
     },
-    { label: "Services", icon: <Users className="w-4 h-4 text-[#C8A96A]" />, path: "/#services", hash: "services" },
+    { label: "Services", icon: <Users className="w-4 h-4 text-[#C8A96A]" />, path: "/services" },
     { label: "Contact Us", icon: <Mail className="w-4 h-4 text-[#C8A96A]" />, path: "/#contact", hash: "contact" },
     { label: "Admin Panel", icon: <User className="w-4 h-4 text-[#C8A96A]" />, path: "/admin" },
   ];

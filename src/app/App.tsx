@@ -1,4 +1,4 @@
-import React from 'react';
+import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { StoneProvider } from './context/StoneContext';
 import { Navbar } from './components/Navbar';
@@ -17,14 +17,19 @@ import { AdminPage } from './pages/AdminPage';
 import { BookingBoxPage } from './pages/BookingBoxPage';
 import ParallaxScrollFeatureDemoPage from './pages/ParallaxScrollFeatureDemoPage';
 import GalleryPage from './pages/GalleryPage';
-
+import ServicesPage from './pages/ServicesPage';
+import Preloader from "./components/Preloader";
 
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ScrollToTop } from './components/ScrollToTop';
 
 export default function App() {
+   const [loading, setLoading] = useState(true);
   return (
     <StoneProvider>
+       {loading && <Preloader onFinish={() => setLoading(false)} />}
+        
+ {!loading && (
       <BrowserRouter>
         <ScrollToTop />
         <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#222222] dark:text-[#E5E5E7] font-sans-luxury flex flex-col justify-between selection:bg-[#C8A96A]/30 selection:text-[#C8A96A]">
@@ -37,6 +42,7 @@ export default function App() {
               <Route path="/category/:categoryId" element={<CategoryPage />} />
               <Route path="/product/:id" element={<ProductDetailsPage />} />
               <Route path="/product-spec" element={<ProductDescriptionDemoPage />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/admin" element={<AdminPage />} />
@@ -55,6 +61,7 @@ export default function App() {
           <FloatingWhatsAppButton />
         </div>
       </BrowserRouter>
+ )}
     </StoneProvider>
   );
 }

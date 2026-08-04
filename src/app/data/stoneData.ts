@@ -95,7 +95,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Red Granite',
     tagline: 'Premium Natural Red Granite Slabs & Surfaces',
     description: 'Best Quality Red Granite Available',
-    image: 'main/Lakha-Red-Granite-.jpg',
+    image: '8.jpeg',
     count: 140,
     keyFeatures: []
   },
@@ -122,7 +122,7 @@ export const STONE_CATEGORIES: StoneCategory[] = [
     name: 'Marble',
     tagline: 'Timeless Italian & Greek Elegance',
     description: 'All Types of Marbles',
-    image: 'main/4.jpg',
+    image: '9.jpeg',
     count: 124,
     keyFeatures: []
   },
@@ -149,7 +149,7 @@ export const SHOWROOM_LOCATIONS: Showroom[] = [
     email: 'sabugranite@yahoo.co.in',
     hours: '9:00 AM - 9:00 PM',
     mapEmbedUrl: 'https://www.google.com/maps?q=Sabu+Granite+Industries,+Jalore,+Rajasthan&z=12&output=embed',
-    image: 'main/main.jpg',
+    image: '/main8.jpeg',
     coordinates: { lat: 24.9346803, lng: 72.6860215 },
     virtualTourAvailable: true
   }

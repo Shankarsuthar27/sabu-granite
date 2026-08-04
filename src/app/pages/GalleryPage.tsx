@@ -590,7 +590,7 @@ export default function GalleryPage() {
         </section>
       )}
 
-      {/* Masonry Columns Layout */}
+     {/* Masonry Columns Layout */}
       <section className="max-w-[1600px] mx-auto pt-8 pb-[80px] px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           animate={{ opacity: isGridTransitioning ? 0 : 1 }}
@@ -605,19 +605,33 @@ export default function GalleryPage() {
                   <motion.div
                     key={image.id}
                     custom={index}
+                    /* FIX 1: Remove whileInView and viewport. Use standard animate for when the item mounts into the DOM. */
                     initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, margin: "-50px" }}
-                    variants={cardVariants}
+                    animate="visible"
+                    /* Stagger the animation of newly loaded items so they don't block the main thread */
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      visible: { 
+                        opacity: 1, 
+                        y: 0,
+                        transition: { duration: 0.4, delay: (index % 10) * 0.05 } 
+                      }
+                    }}
                     onClick={() => setSelectedImage(image)}
-                    className="relative rounded-[24px] overflow-hidden bg-white border border-gray-200/80 hover:border-[#B68D5A]/50 shadow-md hover:shadow-[0_20px_50px_rgba(182,141,90,0.18)] transition-all duration-500 cursor-pointer flex flex-col group cursor-zoom-in"
+                    /* FIX 2: Added 'transform-gpu' and 'will-change-transform' to offload rendering to the GPU */
+                    className="relative rounded-[24px] overflow-hidden bg-white border border-gray-200/80 hover:border-[#B68D5A]/50 shadow-md hover:shadow-[0_20px_50px_rgba(182,141,90,0.18)] transition-all duration-500 cursor-pointer flex flex-col group cursor-zoom-in transform-gpu will-change-transform"
                   >
-                    <div className="relative overflow-hidden w-full bg-gray-100">
+                    {/* FIX 3: Add a relative container with a minimum height to prevent severe layout shifting while lazy loading */}
+                    <div className="relative overflow-hidden w-full bg-gray-100 min-h-[200px]">
                       <img
                         src={image.src}
                         alt={image.title}
                         loading="lazy"
-                        className="w-full h-auto object-cover transition-all duration-[600ms] ease-in-out group-hover:scale-108 group-hover:brightness-105"
+                        /* FIX 4: Use 'transform' instead of 'scale' for hardware acceleration */
+                        className="w-full h-auto object-cover transition-transform duration-[600ms] ease-in-out group-hover:scale-105 group-hover:brightness-105 transform-gpu"
+                        /* Optional but highly recommended: If your data provides it, add aspect ratio or width/height */
+                        // width={image.width} 
+                        // height={image.height}
                       />
                       
                       <div className="absolute inset-0 border border-transparent group-hover:border-[#B68D5A]/30 transition-colors duration-500 pointer-events-none z-10" />
