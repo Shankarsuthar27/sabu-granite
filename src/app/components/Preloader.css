@@ -20,7 +20,7 @@
 .pre-mark {
   font-size: 15px;
   letter-spacing: 0.5em;
-  color: var(--gold);
+  color: black;
   text-transform: uppercase;
   opacity: 0.85;
 }
