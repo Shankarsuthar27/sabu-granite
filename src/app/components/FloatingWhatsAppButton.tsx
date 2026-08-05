@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
 
 export const FloatingWhatsAppButton: React.FC = () => {
   return (
@@ -21,14 +21,14 @@ export const FloatingWhatsAppButton: React.FC = () => {
         href="https://wa.me/919829227777?text=Hi%20Sabu%20Granite%2C%20I%20would%20like%20to%20enquire%20about%20your%20products."
         target="_blank"
         rel="noopener noreferrer"
-        className="w-13 h-13 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all border-2 border-white group relative p-3 animate-bounce"
+        className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all border-2 border-white group relative p-2.5 animate-bounce"
         title="WhatsApp +91 9829227777"
       >
-        <MessageCircle className="w-6 h-6 fill-white" />
+        <img src="/whatsapp.png" alt="WhatsApp" className="w-8 h-8 object-contain" />
         <span className="absolute right-16 bg-[#25D366] text-white text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none shadow-lg">
-          WhatsApp 9829227777
+          WhatsApp 9829227777  
         </span>
-      </a>
+      </a> 
     </div>
-  );
+  );                                                                                        
 };

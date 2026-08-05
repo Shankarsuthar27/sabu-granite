@@ -19,7 +19,6 @@ import ParallaxScrollFeatureDemoPage from './pages/ParallaxScrollFeatureDemoPage
 import GalleryPage from './pages/GalleryPage';
 import ServicesPage from './pages/ServicesPage';
 import Preloader from "./components/Preloader";
-
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { ScrollToTop } from './components/ScrollToTop';
 
@@ -28,12 +27,13 @@ export default function App() {
   return (
     <StoneProvider>
        {loading && <Preloader onFinish={() => setLoading(false)} />}
-        
+
  {!loading && (
       <BrowserRouter>
         <ScrollToTop />
         <div className="min-h-screen bg-[#FFFFFF] dark:bg-[#0A0A0C] text-[#222222] dark:text-[#E5E5E7] font-sans-luxury flex flex-col justify-between selection:bg-[#C8A96A]/30 selection:text-[#C8A96A]">
           <Navbar />
+          
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<HomePage />} />

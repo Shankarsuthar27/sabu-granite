@@ -3,6 +3,8 @@ import { BLOG_ARTICLES, BlogArticle } from '../data/stoneData';
 import { Clock, Calendar, User, ArrowRight, X, BookOpen } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
+import CollectionSection from './CollectionSection';
+
 export const BlogSection: React.FC = () => {
   const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
 
@@ -23,66 +25,7 @@ export const BlogSection: React.FC = () => {
         </div>
 
         {/* 3 Grid Articles */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {BLOG_ARTICLES.map((article, idx) => (
-            <motion.div
-              key={article.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onClick={() => setActiveArticle(article)}
-              className="group rounded-3xl overflow-hidden bg-gray-50 dark:bg-[#131316] border border-gray-200 dark:border-gray-800 hover:border-[#C8A96A] hover:shadow-[0_20px_50px_rgba(200,169,106,0.15)] transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col justify-between"
-            >
-              {/* Image Banner */}
-              <div className="relative h-96 w-full overflow-hidden bg-black">
-                <img
-                  src={article.image}
-                  alt={article.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#C8A96A] text-black font-bold text-[10px] uppercase tracking-wider">
-                  {article.category}
-                </span>
-                <span className="absolute bottom-4 right-4 text-xs text-white/90 font-mono flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#C8A96A]" /> {article.readTime}
-                </span>
-              </div>
-
-              {/* Body */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="flex items-center gap-3 text-xs text-gray-500 font-sans-luxury mb-2">
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-[#C8A96A]" /> {article.date}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <User className="w-3.5 h-3.5 text-[#C8A96A]" /> {article.author}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif-luxury text-2xl font-bold text-gray-900 dark:text-white line-clamp-2 group-hover:text-[#C8A96A] transition-colors">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-3 line-clamp-3 leading-relaxed">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-widest font-bold text-gray-900 dark:text-gray-200 group-hover:text-[#C8A96A] transition-colors">
-                    Read Article
-                  </span>
-                  <div className="w-9 h-9 rounded-full bg-gray-200 dark:bg-[#1E1E24] group-hover:bg-[#C8A96A] group-hover:text-black flex items-center justify-center transition-colors">
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    <CollectionSection/>
       </div>
 
       {/* Article Detail Reader Modal */}

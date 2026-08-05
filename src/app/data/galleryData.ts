@@ -982,23 +982,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     "dimensions": "3600 x 2700",
     "photographer": "Dev Suthar"
   },
-  {
-    "id": "58",
-    "src": "WhatsApp Image 2026-07-31 at 12.49.08 PM.jpeg",
-    "title": "Atelier Stone Gallery #58",
-    "category": "Natural Stone",
-    "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium natural stone inventory, and factory excellence.",
-    "location": "Sabu Factory Yard",
-    "tags": [
-      "naturalstone",
-      "sabu",
-      "stone"
-    ],
-    "date": "2026-07-27",
-    "popularScore": 97,
-    "dimensions": "3600 x 2700",
-    "photographer": "Dev Suthar"
-  },
+ 
   {
     "id": "59",
     "src": "WhatsApp Image 2026-07-31 at 12.49.09 PM (1).jpeg",
@@ -2650,7 +2634,7 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   },
   {
     "id": "156",
-    "src": "granite/WhatsApp Image 2026-07-31 at 1.06.14 PM (1).jpeg",
+    "src": "1.jpeg",
     "title": "Premium Granite #16",
     "category": "Natural Stone",
     "description": "High-resolution architectural stone exhibition image displaying professional quarry processing, premium natural stone inventory, and factory excellence.",

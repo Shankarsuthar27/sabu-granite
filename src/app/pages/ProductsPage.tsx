@@ -247,44 +247,37 @@ export const ProductsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Color Pill Filters */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-wider text-gray-400 font-bold">
-                Filter By Color Tone:
+          {/* Color Dropdown Filter */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <div className="flex items-center gap-3">
+              <span className="text-xs uppercase tracking-wider text-gray-400 font-bold flex items-center gap-1.5">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#C8A96A]" /> Filter By Color Tone:
               </span>
-              {(selectedColor !== 'All Colors' || selectedCategory !== 'All' || searchQuery) && (
-                <button
-                  onClick={handleClearFilters}
-                  className="text-xs font-semibold text-[#EF233C] hover:underline flex items-center gap-1"
-                >
-                  <RefreshCw className="w-3 h-3" /> Clear Filters
-                </button>
-              )}
+              <select
+                id="filter-color-tone"
+                value={selectedColor}
+                onChange={e => {
+                  setSelectedColor(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-xs font-semibold text-[#0B1F44] shadow-sm focus:border-[#0B1F44] focus:outline-none cursor-pointer hover:border-gray-300 transition-colors"
+              >
+                {COLOR_OPTIONS.map(color => (
+                  <option key={color} value={color}>
+                    {color}
+                  </option>
+                ))}
+              </select>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {COLOR_OPTIONS.map(color => {
-                const isSelected = selectedColor === color;
-
-                return (
-                  <button
-                    key={color}
-                    onClick={() => {
-                      setSelectedColor(color);
-                      setCurrentPage(1);
-                    }}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-all flex items-center gap-2 border ${
-                      isSelected
-                        ? 'border-[#0B1F44] bg-[#0B1F44] text-white shadow-md ring-2 ring-[#0B1F44]/20'
-                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50'
-                    }`}
-                  >
-                    <span>{color}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {(selectedColor !== 'All Colors' || selectedCategory !== 'All' || searchQuery) && (
+              <button
+                onClick={handleClearFilters}
+                className="text-xs font-semibold text-[#EF233C] hover:underline flex items-center gap-1"
+              >
+                <RefreshCw className="w-3 h-3" /> Clear Filters
+              </button>
+            )}
           </div>
         </div>
 

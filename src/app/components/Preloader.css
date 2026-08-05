@@ -8,7 +8,7 @@
   justify-content: center;
   flex-direction: column;
   gap: 22px;
-  transition: opacity 0.9s ease, visibility 0.9s ease;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
 #preloader.hide {
@@ -22,7 +22,7 @@
   letter-spacing: 0.5em;
   color: black;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 1.85;
 }
 
 .pre-bar {

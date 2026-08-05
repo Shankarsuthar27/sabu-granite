@@ -15,7 +15,7 @@ const Preloader = ({ onFinish }: PreloaderProps) => {
       // Wait for fade-out animation
       setTimeout(() => {
         onFinish();
-      }, 900);
+      }, 1000);
     };
 
     if (document.readyState === "complete") {
@@ -37,18 +37,7 @@ const Preloader = ({ onFinish }: PreloaderProps) => {
         <span style={{ width: hide ? "100%" : "0%" }} />
       </div>
 
-      <div className="pre-tex">
-        <img
-          src="/new logo.png"
-          alt="Logo"
-          style={{
-            borderRadius: "10%",
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-          }}
-        />
-      </div>
+     
     </div>
   );
 };

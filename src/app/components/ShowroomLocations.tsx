@@ -27,21 +27,21 @@ export const ShowroomLocations: React.FC = () => {
         </div>
 
         {/* Single Showroom Card */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white dark:bg-[#131316] border border-gray-200 dark:border-gray-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white dark:bg-[#131316] border border-gray-200 dark:border-gray-800 rounded-none p-6 sm:p-10 shadow-2xl">
 
           {/* Left — Details & Photo */}
           <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
             <div className="space-y-6">
 
               {/* Image Banner */}
-              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-black">
+              <div className="relative h-64 sm:h-72 rounded-none overflow-hidden bg-black">
                 <img
                   src={showroom.image}
                   alt={showroom.title}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="px-3 py-1 rounded-full bg-[#C8A96A] text-black font-semibold text-[10px] uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-none bg-[#C8A96A] text-black font-semibold text-[10px] uppercase tracking-wider">
                     Sabu Granite
                   </span>
                   <h3 className="font-serif-luxury text-2xl font-bold mt-1">
@@ -52,7 +52,7 @@ export const ShowroomLocations: React.FC = () => {
 
               {/* Info Cards */}
               <div className="space-y-4 text-sm">
-                <div className="flex items-start gap-4 p-3.5 rounded-xl bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
+                <div className="flex items-start gap-4 p-3.5 rounded-none bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
                   <MapPin className="w-5 h-5 text-[#C8A96A] shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold block">Address</span>
@@ -61,7 +61,7 @@ export const ShowroomLocations: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex items-start gap-4 p-3.5 rounded-xl bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
+                  <div className="flex items-start gap-4 p-3.5 rounded-none bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
                     <Phone className="w-5 h-5 text-[#C8A96A] shrink-0 mt-0.5" />
                     <div>
                       <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold block">Direct Line</span>
@@ -71,7 +71,7 @@ export const ShowroomLocations: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-4 p-3.5 rounded-xl bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
+                  <div className="flex items-start gap-4 p-3.5 rounded-none bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
                     <Mail className="w-5 h-5 text-[#C8A96A] shrink-0 mt-0.5" />
                     <div>
                       <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold block">Email Concierge</span>
@@ -80,7 +80,7 @@ export const ShowroomLocations: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 p-3.5 rounded-xl bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
+                <div className="flex items-start gap-4 p-3.5 rounded-none bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800">
                   <Clock className="w-5 h-5 text-[#C8A96A] shrink-0 mt-0.5" />
                   <div>
                     <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold block">Opening Hours</span>
@@ -93,7 +93,7 @@ export const ShowroomLocations: React.FC = () => {
             {/* CTA Button */}
             <button
               onClick={() => setIsConsultationModalOpen(true)}
-              className="w-full py-4 rounded-xl gold-button text-xs font-bold uppercase tracking-widest shadow-xl flex items-center justify-center gap-2"
+              className="w-full py-4 rounded-none gold-button text-xs font-bold uppercase tracking-widest shadow-xl flex items-center justify-center gap-2"
             >
               <Calendar className="w-4 h-4" />
               <span>Book a Private Visit</span>
@@ -101,7 +101,7 @@ export const ShowroomLocations: React.FC = () => {
           </div>
 
           {/* Right — Google Map */}
-          <div className="lg:col-span-6 h-[400px] lg:h-auto rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 relative bg-gray-100 dark:bg-[#18181B]">
+          <div className="lg:col-span-6 h-[400px] lg:h-auto rounded-none overflow-hidden border border-gray-200 dark:border-gray-800 relative bg-gray-100 dark:bg-[#18181B]">
             <iframe
               title={`${showroom.city} Showroom Map`}
               src={showroom.mapEmbedUrl}
@@ -113,7 +113,7 @@ export const ShowroomLocations: React.FC = () => {
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full h-full"
             />
-            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-4 py-2 rounded-xl text-white text-xs font-semibold flex items-center gap-2 border border-white/20">
+            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur-md px-4 py-2 rounded-none text-white text-xs font-semibold flex items-center gap-2 border border-white/20">
               <MapPin className="w-4 h-4 text-[#C8A96A]" />
               <span>{showroom.city}</span>
             </div>

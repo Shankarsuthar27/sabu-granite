@@ -45,10 +45,10 @@ const INITIAL_FORM: BookingData = {
 };
 
 const inputClass =
-  'w-full bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 text-sm focus:border-[#C8A96A] focus:outline-none transition-colors text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-600';
+  'w-full bg-gray-50 dark:bg-[#1A1A1E] border border-gray-200 dark:border-gray-800 rounded-none px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs sm:text-sm focus:border-[#C8A96A] focus:outline-none transition-colors text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-600';
 
 const labelClass =
-  'block text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2';
+  'block text-[11px] sm:text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1 sm:mb-2';
 
 export const ConsultationFormSection: React.FC = () => {
   const { showToast, isConsultationModalOpen, setIsConsultationModalOpen, presetConsultationSlab } = useStone();
@@ -122,29 +122,29 @@ export const ConsultationFormSection: React.FC = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col items-center justify-center py-10 text-center space-y-4"
+      className="flex flex-col items-center justify-center py-6 sm:py-10 text-center space-y-3 sm:space-y-4"
     >
       {/* Animated WhatsApp Icon */}
       <div className="relative">
-        <div className="w-20 h-20 rounded-full bg-[#25D366]/10 flex items-center justify-center">
-          <MessageCircle className="w-10 h-10 text-[#25D366]" />
+        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-none bg-[#25D366]/10 flex items-center justify-center">
+          <MessageCircle className="w-8 h-8 sm:w-10 sm:h-10 text-[#25D366]" />
         </div>
-        <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 flex items-center justify-center">
-          <CheckCircle2 className="w-4 h-4 text-white" />
+        <div className="absolute -top-1 -right-1 w-6 h-6 sm:w-7 sm:h-7 rounded-none bg-emerald-500 flex items-center justify-center">
+          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
         </div>
       </div>
 
-      <h4 className="font-serif-luxury text-xl font-bold text-gray-900 dark:text-white">
+      <h4 className="font-serif-luxury text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
         Booking Sent via WhatsApp!
       </h4>
-      <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs leading-relaxed">
+      <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 max-w-xs leading-relaxed">
         Your booking details have been sent to our team on WhatsApp. We'll get back to you within 30 minutes.
       </p>
 
       {/* Re-open WhatsApp button in case pop-up was blocked */}
       <button
         onClick={() => openWhatsApp(formData)}
-        className="mt-2 flex items-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold transition-colors shadow-lg"
+        className="mt-2 flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-none bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs sm:text-sm font-bold transition-colors shadow-lg"
       >
         <MessageCircle className="w-4 h-4" />
         Open WhatsApp
@@ -152,7 +152,7 @@ export const ConsultationFormSection: React.FC = () => {
 
       <button
         onClick={resetForm}
-        className="text-xs uppercase tracking-widest font-bold text-[#C8A96A] hover:underline"
+        className="text-[11px] sm:text-xs uppercase tracking-widest font-bold text-[#C8A96A] hover:underline"
       >
         Submit Another Request
       </button>
@@ -161,10 +161,10 @@ export const ConsultationFormSection: React.FC = () => {
 
   // ── Form Content ───────────────────────────────────────────────────────────
   const formContent = isSuccess ? successContent : (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-5" noValidate>
 
       {/* Row 1: Name + Email */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
           <label className={labelClass}>Full Name *</label>
           <input
@@ -192,7 +192,7 @@ export const ConsultationFormSection: React.FC = () => {
       </div>
 
       {/* Row 2: Phone + City */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
           <label className={labelClass}>Phone Number *</label>
           <input
@@ -219,7 +219,7 @@ export const ConsultationFormSection: React.FC = () => {
       </div>
 
       {/* Row 3: Product + Quantity */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
           <label className={labelClass}>Product</label>
           <select
@@ -256,7 +256,7 @@ export const ConsultationFormSection: React.FC = () => {
         <label className={labelClass}>Requirements & Message</label>
         <textarea
           id="booking-message"
-          rows={3}
+          rows={2}
           placeholder="Describe your project, finish preferences, or any specific requirements..."
           value={formData.message}
           onChange={set('message')}
@@ -271,7 +271,7 @@ export const ConsultationFormSection: React.FC = () => {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="flex items-start gap-2 text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3"
+            className="flex items-start gap-2 text-xs sm:text-sm text-red-500 bg-red-500/10 border border-red-500/20 rounded-none px-3.5 py-2.5 sm:px-4 sm:py-3"
           >
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
@@ -280,7 +280,7 @@ export const ConsultationFormSection: React.FC = () => {
       </AnimatePresence>
 
       {/* Privacy Notice */}
-      <div className="flex items-center gap-2 text-xs text-gray-500">
+      <div className="flex items-center gap-2 text-[11px] sm:text-xs text-gray-500">
         <ShieldCheck className="w-4 h-4 text-[#C8A96A] shrink-0" />
         <span>Your information is kept strictly confidential and never shared with third parties.</span>
       </div>
@@ -290,7 +290,7 @@ export const ConsultationFormSection: React.FC = () => {
         type="submit"
         id="booking-submit"
         disabled={isLoading}
-        className="w-full py-4 rounded-xl gold-button text-xs uppercase tracking-widest font-bold shadow-xl flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed transition-opacity"
+        className="w-full py-3 sm:py-4 rounded-none gold-button text-xs uppercase tracking-widest font-bold shadow-xl flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed transition-opacity"
       >
         {isLoading ? (
           <>
@@ -310,64 +310,64 @@ export const ConsultationFormSection: React.FC = () => {
   return (
     <>
       {/* ── Full-page Section ─────────────────────────────────────────────── */}
-      <section id="contact" className="py-24 bg-[#F8F8F8] dark:bg-[#0E0E11] text-gray-900 dark:text-gray-100 relative">
+      <section id="contact" className="py-12 sm:py-20 lg:py-24 bg-[#F8F8F8] dark:bg-[#0E0E11] text-gray-900 dark:text-gray-100 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             {/* Contact Info — Left 5 cols */}
-            <div className="lg:col-span-5 space-y-8">
-              <div className="space-y-4">
-                <span className="text-xs uppercase tracking-widest text-[#C8A96A] font-bold inline-flex items-center gap-2">
+            <div className="lg:col-span-5 space-y-6 sm:space-y-8">
+              <div className="space-y-2 sm:space-y-4">
+                <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#C8A96A] font-bold inline-flex items-center gap-2">
                   Book a Consultation
                 </span>
-                <h2 className="font-serif-luxury text-4xl sm:text-5xl font-bold tracking-tight">
+                <h2 className="font-serif-luxury text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
                   Get in Touch With Us
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 text-base font-sans-luxury leading-relaxed">
+                <p className="text-gray-600 dark:text-gray-400 text-xs sm:text-sm lg:text-base font-sans-luxury leading-relaxed">
                   Visit our showroom, browse our curated tile and marble collections, and get expert guidance from our team.
                 </p>
               </div>
 
-              <div className="space-y-4 text-sm font-sans-luxury">
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
-                  <div className="w-10 h-10 rounded-xl bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
-                    <PhoneCall className="w-5 h-5" />
+              <div className="space-y-3 sm:space-y-4 text-xs sm:text-sm font-sans-luxury">
+                <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-none bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-none bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
+                    <PhoneCall className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 uppercase tracking-wider block">Call / WhatsApp</span>
-                    <a href="tel:+919829227777" className="font-bold text-base text-[#C8A96A] hover:underline block">
+                    <span className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider block">Call / WhatsApp</span>
+                    <a href="tel:+919829227777" className="font-bold text-sm sm:text-base text-[#C8A96A] hover:underline block">
                       +91 98292 27777
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
-                  <div className="w-10 h-10 rounded-xl bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
-                    <Mail className="w-5 h-5" />
+                <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-none bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-none bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 uppercase tracking-wider block">Email Us</span>
-                    <a href="mailto:sabugranite@yahoo.co.in" className="font-bold text-base hover:text-[#C8A96A] transition-colors">
+                    <span className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider block">Email Us</span>
+                    <a href="mailto:sabugranite@yahoo.co.in" className="font-bold text-xs sm:text-base hover:text-[#C8A96A] transition-colors truncate block">
                       sabugranite@yahoo.co.in
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
-                  <div className="w-10 h-10 rounded-xl bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
-                    <Clock className="w-5 h-5" />
+                <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-none bg-white dark:bg-[#141417] border border-gray-200 dark:border-gray-800 shadow-md">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-none bg-[#C8A96A]/10 text-[#C8A96A] flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div>
-                    <span className="text-xs text-gray-400 uppercase tracking-wider block">Response Time</span>
-                    <span className="font-bold text-base">30 min.</span>
+                    <span className="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider block">Response Time</span>
+                    <span className="font-bold text-xs sm:text-base">30 min.</span>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Form Panel — Right 7 cols */}
-            <div className="lg:col-span-7 bg-white dark:bg-[#131316] border border-gray-200 dark:border-gray-800 p-8 sm:p-12 rounded-3xl shadow-2xl">
-              <h3 className="font-serif-luxury text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+            <div className="lg:col-span-7 bg-white dark:bg-[#131316] border border-gray-200 dark:border-gray-800 p-5 sm:p-8 lg:p-12 rounded-none shadow-2xl">
+              <h3 className="font-serif-luxury text-xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-white">
                 Booking Request Form
               </h3>
               {formContent}
@@ -379,22 +379,22 @@ export const ConsultationFormSection: React.FC = () => {
       {/* ── Modal Popup ───────────────────────────────────────────────────── */}
       <AnimatePresence>
         {isConsultationModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
             <div className="fixed inset-0" onClick={() => setIsConsultationModalOpen(false)} />
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative max-w-2xl w-full bg-[#FFFFFF] dark:bg-[#121215] border border-[#C8A96A]/40 rounded-3xl p-8 shadow-2xl z-10 text-gray-900 dark:text-gray-100 my-auto"
+              className="relative max-w-2xl w-full bg-[#FFFFFF] dark:bg-[#121215] border border-[#C8A96A]/40 rounded-none p-5 sm:p-8 shadow-2xl z-10 text-gray-900 dark:text-gray-100 my-auto"
             >
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200 dark:border-gray-800">
+              <div className="flex items-center justify-between mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200 dark:border-gray-800">
                 <div>
-                  <h3 className="font-serif-luxury text-2xl font-bold">Book a Consultation</h3>
-                  <p className="text-xs text-gray-500 font-sans-luxury">Fill in your details and we'll get back to you</p>
+                  <h3 className="font-serif-luxury text-xl sm:text-2xl font-bold">Book a Consultation</h3>
+                  <p className="text-[11px] sm:text-xs text-gray-500 font-sans-luxury">Fill in your details and we'll get back to you</p>
                 </div>
                 <button
                   onClick={() => { setIsConsultationModalOpen(false); resetForm(); }}
-                  className="p-2 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+                  className="p-1.5 text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
                 >
                   ✕
                 </button>
