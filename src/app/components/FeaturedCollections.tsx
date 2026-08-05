@@ -40,9 +40,8 @@ export const FeaturedCollections: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: idx * 0.1 }}
               onClick={() => navigate(`/products?category=${encodeURIComponent(category.name)}`)}
-              className={`group relative rounded-3xl overflow-hidden bg-black border border-gray-200 dark:border-white/10 hover:border-[#B68D5A] shadow-xl hover:shadow-[0_25px_60px_rgba(182,141,90,0.25)] transition-all duration-500 hover:-translate-y-1.5 cursor-pointer h-[440px] sm:h-[500px] lg:h-[540px] ${
-                idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''
-              }`}
+              className={`group relative rounded-3xl overflow-hidden bg-black border border-gray-200 dark:border-white/10 hover:border-[#B68D5A] shadow-xl hover:shadow-[0_25px_60px_rgba(182,141,90,0.25)] transition-all duration-500 hover:-translate-y-1.5 cursor-pointer h-[440px] sm:h-[500px] lg:h-[540px] ${idx === 0 ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
             >
               {/* Full Bleed Image with Smooth Zoom */}
               <img
@@ -53,7 +52,7 @@ export const FeaturedCollections: React.FC = () => {
 
               {/* Gentle Dark Bottom Gradient */}
               <div className="absolute inset-0  to-transparent pointer-events-none transition-opacity duration-500" />
-              
+
               {/* Hover Golden Border Glow */}
               <div className="absolute inset-0 border border-transparent group-hover:border-[#B68D5A]/40 rounded-3xl transition-colors duration-500 pointer-events-none" />
 

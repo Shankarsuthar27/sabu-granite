@@ -37,12 +37,12 @@ export function Products() {
             >
               {/* Product Image */}
               <div className="relative h-72 overflow-hidden bg-gray-100">
-                <img 
+                <img
                   src={product.image}
                   alt={product.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
-                
+
                 {/* Discount Badge */}
                 <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full font-bold text-sm">
                   -{product.discount}%
@@ -66,7 +66,7 @@ export function Products() {
                 <h3 className="text-xl font-bold text-gray-900 mb-3">
                   {product.name}
                 </h3>
-                
+
                 <div className="flex items-center gap-3 mb-4">
                   <span className="text-2xl font-bold text-gray-900">
                     ₹{product.price}
