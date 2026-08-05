@@ -50,7 +50,7 @@ export const Navbar: React.FC = () => {
     { label: "Services", path: "/services" },
     { label: "About", path: "/#showrooms", hash: "showrooms" },
     { label: "Contact", path: "/#contact", hash: "contact" },
-    { label: "Admin", path: "/admin" },
+    // { label: "Admin", path: "/admin" },
   ];
 
   // Mobile menu items
